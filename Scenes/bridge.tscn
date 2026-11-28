@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://crcxes4p1b10c" path="res://Scenes/platform_shelf.tscn" id="6_048ht"]
 [ext_resource type="Texture2D" uid="uid://nakqct216wp3" path="res://Sprites/BridgeTowerFGSpriteSheet.png" id="9_f8kgq"]
 [ext_resource type="PackedScene" uid="uid://x3alfs1lb60a" path="res://Scenes/player_enter_checker.tscn" id="10_4fim4"]
+[ext_resource type="Texture2D" uid="uid://sikoo8wqj7gv" path="res://Sprites/Enemy1.png" id="11_dgpy2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8fgab"]
 shader = ExtResource("2_wsor3")
@@ -498,6 +499,14 @@ position = Vector2(2036, -241)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="FGTileMap/PlayerEnterChecker" unique_id=473650132]
 position = Vector2(-215, -129)
 polygon = PackedVector2Array(1, -1730, 0, 1523, 454, 1523, 454, -1730, 467, -1730, 467, -1765, 360, -1765, 360, -1729, 94, -1730, 94, -1765, -13, -1765, -13, -1730)
+
+[node name="Enemy1" type="Sprite2D" parent="." unique_id=467900512]
+position = Vector2(1249, -157)
+texture = ExtResource("11_dgpy2")
+
+[node name="Enemy2" type="Sprite2D" parent="." unique_id=1596654302]
+position = Vector2(2027, -157)
+texture = ExtResource("11_dgpy2")
 
 [connection signal="body_entered" from="FGTileMap/PlayerEnterChecker" to="." method="_on_player_enter_checker_body_entered"]
 [connection signal="body_exited" from="FGTileMap/PlayerEnterChecker" to="." method="_on_player_enter_checker_body_exited"]
