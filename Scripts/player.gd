@@ -10,17 +10,15 @@ extends CharacterBody2D
 var coyote_timer: float = 0.0
 
 var cutting: bool = false
+var cutting_animation: bool = false
 var next_cut_right: bool = true
 
 var sword_original_x: float
 
-@onready var body_sprite: AnimatedSprite2D = $BodySprite
-@onready var sword_sprite: AnimatedSprite2D = $SwordSprite
+@onready var upper_body: AnimatedSprite2D = $UpperBody
+@onready var lower_body: AnimatedSprite2D = $LowerBody
+@onready var cape_front: AnimatedSprite2D = $CapeFront
 @onready var camera: Camera2D = $Camera2D
-
-
-func _ready() -> void:
-	sword_original_x = abs(sword_sprite.position.x)
 
 func _physics_process(delta: float) -> void:
 	# Gravity
@@ -55,51 +53,72 @@ func _physics_process(delta: float) -> void:
 	# Cut
 	if Input.is_action_just_pressed("cut") and not cutting:
 		cutting = true
-		
-		sword_sprite.play("cut")
-		sword_sprite.flip_v = false if next_cut_right else true
-
-		var animation_name = "cut_right" if next_cut_right else "cut_left"
-		
-		if body_sprite.animation == "idle" or body_sprite.animation == "cut_left" or body_sprite.animation == "cut_right":
-			body_sprite.play(animation_name)
-
+		cutting_animation = true
+		var next_animation = "cut_left" if next_cut_right else "cut_right"
+		upper_body.play(next_animation)
+		cape_front.play(next_animation)
+		if velocity == Vector2.ZERO:
+			lower_body.play(next_animation)
 		next_cut_right = not next_cut_right
 
 	move_and_slide()
 
 	# Sprite direction
 	if direction != 0.0:
-		body_sprite.flip_h = direction < 0.0
-	if not cutting:
-		sword_sprite.flip_h = body_sprite.flip_h
-		sword_sprite.position.x = -sword_original_x if body_sprite.flip_h else sword_original_x
+		upper_body.flip_h = direction < 0.0
+		lower_body.flip_h = direction < 0.0
+		cape_front.flip_h = direction < 0.0
+
 
 	# Movement animations
 	if not is_on_floor():
 		if velocity.y < 0.0:
-			body_sprite.play("jump_up")
-		elif body_sprite.animation != "jump_down":
-			body_sprite.play("jump_down")
+			animate("jump_up")
+		elif lower_body.animation != "jump_down":
+			animate("jump_down")
 
 	elif direction != 0.0:
-		if body_sprite.animation == "jump_up" or body_sprite.animation == "jump_down":
-			body_sprite.play("run")
-		elif body_sprite.animation != "run_start" and body_sprite.animation != "run":
-			body_sprite.play("run_start")
+		if lower_body.animation == "jump_up" or lower_body.animation == "jump_down":
+			animate("run")
+		elif lower_body.animation != "run_start" and lower_body.animation != "run":
+			animate("run_start")
 
-	elif body_sprite.animation != "cut_right" and body_sprite.animation != "cut_left":
-		body_sprite.play("idle")
-
-
-func _on_sword_sprite_animation_finished() -> void:
-	if sword_sprite.animation == "cut":
-		sword_sprite.play("idle")
-		cutting = false
+	elif lower_body.animation != "cut_right" and lower_body.animation != "cut_left":
+		animate("idle")
 
 
-func _on_body_sprite_animation_finished() -> void:
-	if body_sprite.animation == "run_start":
-		body_sprite.play("run")
-	if body_sprite.animation == "cut_right" or body_sprite.animation == "cut_left":
-		body_sprite.play("idle")
+func _on_upper_body_animation_finished() -> void:
+	if upper_body.animation == "cut_right" or upper_body.animation == "cut_left":
+		cutting_animation = false
+
+		if velocity.x != 0.0 and is_on_floor():
+			upper_body.play("run")
+			cape_front.play("run")
+			lower_body.play("run")
+
+			lower_body.set_frame_and_progress(upper_body.frame, upper_body.frame_progress)
+			cape_front.set_frame_and_progress(upper_body.frame, upper_body.frame_progress)
+		else:
+			upper_body.play("idle")
+			cape_front.play("idle")
+			lower_body.play("idle")
+
+			lower_body.set_frame_and_progress(upper_body.frame, upper_body.frame_progress)
+			cape_front.set_frame_and_progress(upper_body.frame, upper_body.frame_progress)
+
+		next_cut_right = true
+		
+func _on_lower_body_animation_finished() -> void:
+	if lower_body.animation == "run_start":
+		animate("run")
+
+func _on_upper_body_frame_changed() -> void:
+	if upper_body.animation == "cut_right" or upper_body.animation == "cut_left":
+		if upper_body.frame == 1:
+			cutting = false
+			
+func animate(animation: String) -> void:
+	if not cutting_animation:
+		upper_body.play(animation)
+		cape_front.play(animation)
+	lower_body.play(animation)
