@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://tcw6qx7ktwd"]
+
+[ext_resource type="PackedScene" uid="uid://bilo3qiotcjbr" path="res://Scenes/entity.tscn" id="1_qfj55"]
+[ext_resource type="Script" uid="uid://cqrbl0rg7onl4" path="res://Scripts/ground_enemy.gd" id="2_gufma"]
+
+[node name="GroundEnemy" unique_id=1422459062 instance=ExtResource("1_qfj55")]
+script = ExtResource("2_gufma")
+
+[node name="MovementRays" type="Node2D" parent="." index="1" unique_id=878195123]
+
+[node name="LeftWall" type="RayCast2D" parent="MovementRays" index="0" unique_id=1114659128]
+position = Vector2(-13, 12)
+target_position = Vector2(-21, 0)
+collision_mask = 3
+
+[node name="RightWall" type="RayCast2D" parent="MovementRays" index="1" unique_id=1973399576]
+position = Vector2(13, 12)
+target_position = Vector2(21, 0)
+collision_mask = 3
+
+[node name="LeftChasm" type="RayCast2D" parent="MovementRays" index="2" unique_id=1963899947]
+position = Vector2(-31, 27)
+target_position = Vector2(0, 17)
+collision_mask = 3
+
+[node name="RightChasm" type="RayCast2D" parent="MovementRays" index="3" unique_id=650579567]
+position = Vector2(31, 27)
+target_position = Vector2(0, 17)
+collision_mask = 3
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2" unique_id=1979525375]

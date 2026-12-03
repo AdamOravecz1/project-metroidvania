@@ -1,8 +1,6 @@
-extends CharacterBody2D
+extends Entity
 
-@export var speed: float = 200.0
 @export var jump_velocity: float = 450.0
-@export var gravity: float = 1000.0
 
 @export var jump_cut_multiplier: float = 0.4
 @export var coyote_time: float = 0.12
@@ -19,6 +17,7 @@ var sword_original_x: float
 @onready var lower_body: AnimatedSprite2D = $LowerBody
 @onready var cape_front: AnimatedSprite2D = $CapeFront
 @onready var camera: Camera2D = $Camera2D
+
 
 func _physics_process(delta: float) -> void:
 	# Gravity
@@ -114,7 +113,7 @@ func _on_lower_body_animation_finished() -> void:
 
 func _on_upper_body_frame_changed() -> void:
 	if upper_body.animation == "cut_right" or upper_body.animation == "cut_left":
-		if upper_body.frame == 1:
+		if upper_body.frame == 2:
 			cutting = false
 			
 func animate(animation: String) -> void:

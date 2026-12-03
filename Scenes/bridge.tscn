@@ -5,9 +5,10 @@
 [ext_resource type="Shader" uid="uid://drftldnunh6s8" path="res://Shaders/night_sky.gdshader" id="2_wsor3"]
 [ext_resource type="Texture2D" uid="uid://457waqe6seni" path="res://Sprites/BridgeSpriteSheet.png" id="3_048ht"]
 [ext_resource type="Texture2D" uid="uid://bflftbfnr17rj" path="res://Sprites/BridgeTowerBGSpriteSheet.png" id="4_f8kgq"]
-[ext_resource type="PackedScene" uid="uid://dld1juqbkvbt" path="res://Scenes/player.tscn" id="4_w6b2q"]
+[ext_resource type="PackedScene" uid="uid://is121be5snbp" path="res://Scenes/player.tscn" id="4_w6b2q"]
 [ext_resource type="Texture2D" uid="uid://5ywl85paacxt" path="res://Sprites/BridgeTowerSpriteSheet.png" id="5_8fgab"]
 [ext_resource type="PackedScene" uid="uid://crcxes4p1b10c" path="res://Scenes/platform_shelf.tscn" id="6_048ht"]
+[ext_resource type="PackedScene" uid="uid://cvb2dbo3rn3nu" path="res://Scenes/musket_soldier.tscn" id="9_dgpy2"]
 [ext_resource type="Texture2D" uid="uid://nakqct216wp3" path="res://Sprites/BridgeTowerFGSpriteSheet.png" id="9_f8kgq"]
 [ext_resource type="PackedScene" uid="uid://x3alfs1lb60a" path="res://Scenes/player_enter_checker.tscn" id="10_4fim4"]
 
@@ -436,8 +437,11 @@ show_end = false
 position = Vector2(2015, -183)
 platform_length = 100
 
-[node name="Player" parent="." unique_id=1294912705 instance=ExtResource("4_w6b2q")]
-position = Vector2(1703, -205)
+[node name="Player" parent="." unique_id=1422459062 instance=ExtResource("4_w6b2q")]
+position = Vector2(434, -246)
+
+[node name="MusketSoldier" parent="." unique_id=834123078 instance=ExtResource("9_dgpy2")]
+position = Vector2(338, -170)
 
 [node name="FGTileMap" type="TileMapLayer" parent="." unique_id=1325428918]
 z_index = 1

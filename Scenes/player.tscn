@@ -1,12 +1,13 @@
-[gd_scene format=3 uid="uid://dld1juqbkvbt"]
+[gd_scene format=3 uid="uid://is121be5snbp"]
 
 [ext_resource type="Script" uid="uid://c3cgxyt8g2pqn" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="PackedScene" uid="uid://bilo3qiotcjbr" path="res://Scenes/entity.tscn" id="1_fkybt"]
 [ext_resource type="Texture2D" uid="uid://dfput8vcox0c4" path="res://Sprites/PlayerLegs.png" id="3_6t5aa"]
 [ext_resource type="Texture2D" uid="uid://bpm75jcm6t6ei" path="res://Sprites/PlayerCapeFront.png" id="4_fkybt"]
 [ext_resource type="Texture2D" uid="uid://bn2a5d423tfo0" path="res://Sprites/PlayerUpper.png" id="4_vgqql"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgqql"]
-size = Vector2(18, 46)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x3wgy"]
+size = Vector2(20, 46)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xuaoq"]
 atlas = ExtResource("4_vgqql")
@@ -104,7 +105,7 @@ region = Rect2(128, 256, 128, 128)
 atlas = ExtResource("4_vgqql")
 region = Rect2(256, 384, 128, 128)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_pukcj"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_3smsa"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -113,12 +114,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wohnl")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_36dho")
 }],
 "loop": false,
 "name": &"cut_left",
-"speed": 4.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -127,12 +128,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nv4vc")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_8gxox")
 }],
 "loop": false,
 "name": &"cut_right",
-"speed": 4.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -310,7 +311,7 @@ region = Rect2(128, 256, 128, 128)
 atlas = ExtResource("3_6t5aa")
 region = Rect2(256, 384, 128, 128)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_y6uwr"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_8erm5"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -319,12 +320,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fkybt")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_x3wgy")
 }],
 "loop": false,
 "name": &"cut_left",
-"speed": 4.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -333,12 +334,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8erm5")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_f1ek2")
 }],
 "loop": false,
 "name": &"cut_right",
-"speed": 4.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -516,7 +517,7 @@ region = Rect2(128, 256, 128, 128)
 atlas = ExtResource("4_fkybt")
 region = Rect2(256, 384, 128, 128)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_wcnj3"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_f1ek2"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -525,12 +526,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_83xs0")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_ypfnu")
 }],
 "loop": false,
 "name": &"cut_left",
-"speed": 4.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -539,12 +540,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1htnp")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_m376e")
 }],
 "loop": false,
 "name": &"cut_right",
-"speed": 4.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -626,32 +627,35 @@ animations = [{
 "speed": 10.0
 }]
 
-[node name="Player" type="CharacterBody2D" unique_id=1294912705]
+[node name="Player" unique_id=1422459062 instance=ExtResource("1_fkybt")]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_cvnsp")
+jump_velocity = 450.0
+jump_cut_multiplier = 0.4
+coyote_time = 0.12
+speed = 200
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=229369574]
-position = Vector2(-1, 1)
-shape = SubResource("RectangleShape2D_vgqql")
+[node name="CollisionShape2D" parent="." index="0" unique_id=563964044]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_x3wgy")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=328561967]
-zoom = Vector2(2, 2)
+[node name="Camera2D" type="Camera2D" parent="." index="1" unique_id=1779593453]
 position_smoothing_enabled = true
 
-[node name="UpperBody" type="AnimatedSprite2D" parent="." unique_id=623695923]
-sprite_frames = SubResource("SpriteFrames_pukcj")
-animation = &"cut_right"
+[node name="UpperBody" type="AnimatedSprite2D" parent="." index="2" unique_id=691549496]
+sprite_frames = SubResource("SpriteFrames_3smsa")
+animation = &"cut_left"
 autoplay = "idle"
 
-[node name="LowerBody" type="AnimatedSprite2D" parent="." unique_id=1545389378]
-sprite_frames = SubResource("SpriteFrames_y6uwr")
-animation = &"cut_right"
+[node name="LowerBody" type="AnimatedSprite2D" parent="." index="3" unique_id=783194206]
+sprite_frames = SubResource("SpriteFrames_8erm5")
+animation = &"cut_left"
 autoplay = "idle"
 
-[node name="CapeFront" type="AnimatedSprite2D" parent="." unique_id=243540067]
-sprite_frames = SubResource("SpriteFrames_wcnj3")
-animation = &"cut_right"
+[node name="CapeFront" type="AnimatedSprite2D" parent="." index="4" unique_id=1703907915]
+sprite_frames = SubResource("SpriteFrames_f1ek2")
+animation = &"cut_left"
 autoplay = "idle"
 
 [connection signal="animation_finished" from="UpperBody" to="." method="_on_upper_body_animation_finished"]
