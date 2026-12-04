@@ -637,7 +637,7 @@ script = ExtResource("1_cvnsp")
 jump_velocity = 450.0
 jump_cut_multiplier = 0.4
 coyote_time = 0.12
-sabre_move = 800.0
+sabre_move = 15.0
 speed = 200
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=563964044]

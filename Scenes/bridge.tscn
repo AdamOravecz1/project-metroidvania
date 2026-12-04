@@ -444,6 +444,7 @@ platform_length = 100
 
 [node name="Player" parent="." unique_id=1422459062 instance=ExtResource("4_w6b2q")]
 position = Vector2(1734, -157)
+sabre_move = 15.0
 
 [node name="MusketSoldier" parent="." unique_id=834123078 instance=ExtResource("9_dgpy2")]
 position = Vector2(1863, -432)

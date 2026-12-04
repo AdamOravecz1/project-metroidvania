@@ -3,7 +3,7 @@ extends Entity
 @export var jump_velocity: float = 450.0
 @export var jump_cut_multiplier: float = 0.4
 @export var coyote_time: float = 0.12
-@export var sabre_move: float = 800.0 
+@export var sabre_move: float = 15.0 
 
 var coyote_timer: float = 0.0
 
@@ -60,7 +60,10 @@ func _physics_process(delta: float) -> void:
 		if velocity == Vector2.ZERO:
 			lower_body.play(next_animation)
 			if is_on_floor():
-				velocity.x = sabre_move if not upper_body.flip_h else -sabre_move
+				var push_direction = 1.0 if not upper_body.flip_h else -1.0
+				var push_duration = 1.0 / upper_body.sprite_frames.get_animation_speed("cut_left")
+				var tween = create_tween()
+				tween.tween_property(self, "position:x", position.x + push_direction * sabre_move, push_duration)
 		next_cut_right = not next_cut_right
 
 	move_and_slide()
