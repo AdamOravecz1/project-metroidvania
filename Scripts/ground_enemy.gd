@@ -13,6 +13,8 @@ extends Entity
 var direction := -1
 
 func _process(delta: float) -> void:
+	if health <= 0:
+		return
 	if direction == -1 and not left_chasm.is_colliding():
 		direction = 1
 		animated_sprite.flip_h = true
@@ -34,4 +36,10 @@ func hit(n):
 		
 func death():
 	animated_sprite.play("death")
+	speed = 0
 	collision_layer = 0
+	
+	left_chasm.queue_free()
+	right_chasm.queue_free()
+	left_wall.queue_free()
+	right_wall.queue_free()

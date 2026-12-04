@@ -1,6 +1,6 @@
 extends GroundEnemy
 
-var march := true
+@onready var SPEED := speed
 var sees_player := false
 var player_in_shooting_range := false
 var can_shoot := true
@@ -11,10 +11,8 @@ var can_shoot := true
 
 
 func _physics_process(delta: float) -> void:
-	print("march: ", march, "\nsees_player: ", sees_player, "\nplayer_in_shooting_range: ", player_in_shooting_range)
-	
-	if health <= 0:
-		return
+	#print("march: ", march, "\nsees_player: ", sees_player, "\nplayer_in_shooting_range: ", player_in_shooting_range)
+
 		
 	var current_animation = animated_sprite.animation
 	var is_aiming = current_animation == "aim" or current_animation == "aim_from_loading"
@@ -40,10 +38,10 @@ func _physics_process(delta: float) -> void:
 		if _get_player_direction() != direction:
 			animated_sprite.play("turn")
 
-	if march:
-		velocity.x = direction * speed
-		velocity.y += gravity * delta
-		move_and_slide()
+
+	velocity.x = direction * speed
+	velocity.y += gravity * delta
+	move_and_slide()
 
 
 func _get_player_direction() -> int:
@@ -56,17 +54,17 @@ func _face_player() -> void:
 	
 func _resume_marching() -> void:
 	if sees_player:
-		march = false
+		speed = 0
 		animated_sprite.play("aim")
 	else:
 		animated_sprite.play("march")
-		march = true
+		speed = SPEED
 
 
 func _on_player_checker_body_entered(body: Node2D) -> void:
 	if body == player:
 		sees_player = true
-		march = false
+		speed = 0
 
 
 func _on_player_checker_body_exited(body: Node2D) -> void:
@@ -98,6 +96,8 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 				animated_sprite.play("aim_from_loading")
 			else:
 				_resume_marching()
+		"death":
+			set_collision_mask_value(2, false)
 
 
 func _on_shoot_range_body_entered(body: Node2D) -> void:

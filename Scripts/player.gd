@@ -1,17 +1,15 @@
 extends Entity
 
 @export var jump_velocity: float = 450.0
-
 @export var jump_cut_multiplier: float = 0.4
 @export var coyote_time: float = 0.12
+@export var sabre_move: float = 800.0 
 
 var coyote_timer: float = 0.0
 
 var cutting: bool = false
 var cutting_animation: bool = false
 var next_cut_right: bool = true
-
-var sword_original_x: float
 
 @onready var upper_body: AnimatedSprite2D = $UpperBody
 @onready var lower_body: AnimatedSprite2D = $LowerBody
@@ -61,6 +59,8 @@ func _physics_process(delta: float) -> void:
 		cape_front.play(next_animation)
 		if velocity == Vector2.ZERO:
 			lower_body.play(next_animation)
+			if is_on_floor():
+				velocity.x = sabre_move if not upper_body.flip_h else -sabre_move
 		next_cut_right = not next_cut_right
 
 	move_and_slide()
@@ -101,8 +101,8 @@ func _on_upper_body_animation_finished() -> void:
 			cape_front.play("run")
 			lower_body.play("run")
 
-			lower_body.set_frame_and_progress(upper_body.frame, upper_body.frame_progress)
-			cape_front.set_frame_and_progress(upper_body.frame, upper_body.frame_progress)
+			upper_body.set_frame_and_progress(lower_body.frame, lower_body.frame_progress)
+			cape_front.set_frame_and_progress(lower_body.frame, lower_body.frame_progress)
 		else:
 			upper_body.play("idle")
 			cape_front.play("idle")

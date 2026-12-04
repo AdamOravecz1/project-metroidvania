@@ -443,10 +443,10 @@ position = Vector2(2015, -183)
 platform_length = 100
 
 [node name="Player" parent="." unique_id=1422459062 instance=ExtResource("4_w6b2q")]
-position = Vector2(2153, -424)
+position = Vector2(1734, -157)
 
 [node name="MusketSoldier" parent="." unique_id=834123078 instance=ExtResource("9_dgpy2")]
-position = Vector2(2207, -170)
+position = Vector2(1863, -432)
 
 [node name="FGTileMap" type="TileMapLayer" parent="." unique_id=1325428918]
 z_index = 1
