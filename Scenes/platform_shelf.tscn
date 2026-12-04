@@ -4,21 +4,67 @@
 [ext_resource type="Texture2D" uid="uid://2p4te8llbvk5" path="res://Sprites/PlatformShelf.png" id="2_alyjc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lca28"]
+size = Vector2(64, 2)
 
 [node name="PlatformShelf" type="Node2D" unique_id=1148675980]
 script = ExtResource("1_lca28")
 platform_texture = ExtResource("2_alyjc")
 
 [node name="Start" type="Sprite2D" parent="." unique_id=223378789]
+position = Vector2(4, 4)
+texture = ExtResource("2_alyjc")
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 8)
 
 [node name="Middle" type="Node2D" parent="." unique_id=1224792437]
 
+[node name="@Sprite2D@19223" type="Sprite2D" parent="Middle" unique_id=863898825]
+position = Vector2(12, 4)
+texture = ExtResource("2_alyjc")
+region_enabled = true
+region_rect = Rect2(8, 0, 8, 8)
+
+[node name="@Sprite2D@19224" type="Sprite2D" parent="Middle" unique_id=1489166925]
+position = Vector2(20, 4)
+texture = ExtResource("2_alyjc")
+region_enabled = true
+region_rect = Rect2(8, 0, 8, 8)
+
+[node name="@Sprite2D@19225" type="Sprite2D" parent="Middle" unique_id=932273881]
+position = Vector2(28, 4)
+texture = ExtResource("2_alyjc")
+region_enabled = true
+region_rect = Rect2(8, 0, 8, 8)
+
+[node name="@Sprite2D@19226" type="Sprite2D" parent="Middle" unique_id=1267910379]
+position = Vector2(36, 4)
+texture = ExtResource("2_alyjc")
+region_enabled = true
+region_rect = Rect2(8, 0, 8, 8)
+
+[node name="@Sprite2D@19227" type="Sprite2D" parent="Middle" unique_id=2077265114]
+position = Vector2(44, 4)
+texture = ExtResource("2_alyjc")
+region_enabled = true
+region_rect = Rect2(8, 0, 8, 8)
+
+[node name="@Sprite2D@19228" type="Sprite2D" parent="Middle" unique_id=1845661072]
+position = Vector2(52, 4)
+texture = ExtResource("2_alyjc")
+region_enabled = true
+region_rect = Rect2(8, 0, 8, 8)
+
 [node name="End" type="Sprite2D" parent="." unique_id=645428845]
+position = Vector2(60, 4)
+texture = ExtResource("2_alyjc")
+region_enabled = true
+region_rect = Rect2(16, 0, 8, 8)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=221532973]
 collision_layer = 2
-collision_mask = 2
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1081339549]
+position = Vector2(32, 1)
 shape = SubResource("RectangleShape2D_lca28")
 one_way_collision = true

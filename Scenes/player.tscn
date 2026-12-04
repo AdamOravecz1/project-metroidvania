@@ -627,8 +627,11 @@ animations = [{
 "speed": 10.0
 }]
 
-[node name="Player" unique_id=1422459062 instance=ExtResource("1_fkybt")]
-collision_layer = 3
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fkybt"]
+size = Vector2(32, 36)
+
+[node name="Player" unique_id=1422459062 groups=["Player"] instance=ExtResource("1_fkybt")]
+collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_cvnsp")
 jump_velocity = 450.0
@@ -645,7 +648,7 @@ position_smoothing_enabled = true
 
 [node name="UpperBody" type="AnimatedSprite2D" parent="." index="2" unique_id=691549496]
 sprite_frames = SubResource("SpriteFrames_3smsa")
-animation = &"cut_left"
+animation = &"cut_right"
 autoplay = "idle"
 
 [node name="LowerBody" type="AnimatedSprite2D" parent="." index="3" unique_id=783194206]
@@ -655,9 +658,19 @@ autoplay = "idle"
 
 [node name="CapeFront" type="AnimatedSprite2D" parent="." index="4" unique_id=1703907915]
 sprite_frames = SubResource("SpriteFrames_f1ek2")
-animation = &"cut_left"
+animation = &"cut_right"
 autoplay = "idle"
+
+[node name="SabreHitBox" type="Area2D" parent="." index="5" unique_id=44709892]
+collision_layer = 0
+collision_mask = 24
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SabreHitBox" index="0" unique_id=240753607]
+position = Vector2(26, -8)
+shape = SubResource("RectangleShape2D_fkybt")
+disabled = true
 
 [connection signal="animation_finished" from="UpperBody" to="." method="_on_upper_body_animation_finished"]
 [connection signal="frame_changed" from="UpperBody" to="." method="_on_upper_body_frame_changed"]
 [connection signal="animation_finished" from="LowerBody" to="." method="_on_lower_body_animation_finished"]
+[connection signal="body_entered" from="SabreHitBox" to="." method="_on_sabre_hit_box_body_entered"]

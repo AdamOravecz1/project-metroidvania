@@ -4,6 +4,8 @@
 
 [node name="PlayerEnterChecker" type="Area2D" unique_id=1887815767]
 visible = false
+collision_layer = 0
+collision_mask = 4
 script = ExtResource("1_jixxe")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

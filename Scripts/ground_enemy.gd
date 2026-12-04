@@ -1,6 +1,8 @@
 class_name GroundEnemy
 extends Entity
 
+@onready var player := get_tree().get_first_node_in_group("Player")
+
 @onready var left_chasm: RayCast2D = $MovementRays/LeftChasm
 @onready var right_chasm: RayCast2D = $MovementRays/RightChasm
 @onready var left_wall: RayCast2D = $MovementRays/LeftWall
@@ -11,7 +13,6 @@ extends Entity
 var direction := -1
 
 func _process(delta: float) -> void:
-	
 	if direction == -1 and not left_chasm.is_colliding():
 		direction = 1
 		animated_sprite.flip_h = true
@@ -25,3 +26,12 @@ func _process(delta: float) -> void:
 	elif direction == 1 and right_wall.is_colliding():
 		direction = -1
 		animated_sprite.flip_h = false
+		
+func hit(n):
+	health -= 1
+	if health <= 0:
+		death()
+		
+func death():
+	animated_sprite.play("death")
+	collision_layer = 0

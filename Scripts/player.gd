@@ -17,6 +17,8 @@ var sword_original_x: float
 @onready var lower_body: AnimatedSprite2D = $LowerBody
 @onready var cape_front: AnimatedSprite2D = $CapeFront
 @onready var camera: Camera2D = $Camera2D
+@onready var sabre_area: CollisionShape2D = $SabreHitBox/CollisionShape2D
+
 
 
 func _physics_process(delta: float) -> void:
@@ -52,6 +54,7 @@ func _physics_process(delta: float) -> void:
 	# Cut
 	if Input.is_action_just_pressed("cut") and not cutting:
 		cutting = true
+		sabre_area.disabled = false
 		cutting_animation = true
 		var next_animation = "cut_left" if next_cut_right else "cut_right"
 		upper_body.play(next_animation)
@@ -67,6 +70,8 @@ func _physics_process(delta: float) -> void:
 		upper_body.flip_h = direction < 0.0
 		lower_body.flip_h = direction < 0.0
 		cape_front.flip_h = direction < 0.0
+	
+	sabre_area.position.x = abs(sabre_area.position.x) * (-1 if upper_body.flip_h else 1)
 
 
 	# Movement animations
@@ -89,6 +94,7 @@ func _physics_process(delta: float) -> void:
 func _on_upper_body_animation_finished() -> void:
 	if upper_body.animation == "cut_right" or upper_body.animation == "cut_left":
 		cutting_animation = false
+
 
 		if velocity.x != 0.0 and is_on_floor():
 			upper_body.play("run")
@@ -115,9 +121,16 @@ func _on_upper_body_frame_changed() -> void:
 	if upper_body.animation == "cut_right" or upper_body.animation == "cut_left":
 		if upper_body.frame == 2:
 			cutting = false
+		if upper_body.frame == 1:
+			sabre_area.disabled = true
 			
 func animate(animation: String) -> void:
 	if not cutting_animation:
 		upper_body.play(animation)
 		cape_front.play(animation)
 	lower_body.play(animation)
+
+
+func _on_sabre_hit_box_body_entered(body: Node2D) -> void:
+	if body.has_method("hit"):
+		body.hit(1)
