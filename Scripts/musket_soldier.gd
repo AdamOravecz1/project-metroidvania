@@ -1,5 +1,7 @@
 extends GroundEnemy
 
+@onready var smoke_particles_scene = preload("res://Scenes/smoke_particles.tscn")
+
 @onready var SPEED := speed
 var sees_player := false
 var player_in_shooting_range := false
@@ -66,6 +68,10 @@ func _resume_marching() -> void:
 func _shoot():
 	shooting_point.position.x = abs(shooting_point_x) * direction
 	main.create_bullet(direction, shooting_point.global_position, 3)
+	var smoke = smoke_particles_scene.instantiate()
+	get_parent().add_child(smoke)
+	smoke.global_position = shooting_point.global_position
+	smoke.emitting = true
 
 
 func _on_player_checker_body_entered(body: Node2D) -> void:
