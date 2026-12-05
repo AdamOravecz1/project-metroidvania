@@ -11,6 +11,10 @@ var cutting: bool = false
 var cutting_animation: bool = false
 var next_cut_right: bool = true
 
+var cut_push_timer: float = 0.0
+var cut_push_duration: float = 0.0
+var cut_push_direction: float = 0.0
+
 @onready var upper_body: AnimatedSprite2D = $UpperBody
 @onready var lower_body: AnimatedSprite2D = $LowerBody
 @onready var cape_front: AnimatedSprite2D = $CapeFront
@@ -60,13 +64,19 @@ func _physics_process(delta: float) -> void:
 		if velocity == Vector2.ZERO:
 			lower_body.play(next_animation)
 			if is_on_floor():
-				var push_direction = 1.0 if not upper_body.flip_h else -1.0
-				var push_duration = 1.0 / upper_body.sprite_frames.get_animation_speed("cut_left")
-				var tween = create_tween()
-				tween.tween_property(self, "position:x", position.x + push_direction * sabre_move, push_duration)
+				cut_push_direction = 1.0 if not upper_body.flip_h else -1.0
+				cut_push_duration = 1.0 / upper_body.sprite_frames.get_animation_speed(next_animation)
+				cut_push_timer = cut_push_duration
 		next_cut_right = not next_cut_right
 
+	# Cut movement
+	if cut_push_timer > 0.0:
+		var push_speed = sabre_move / cut_push_duration
+		velocity.x = cut_push_direction * push_speed
+		cut_push_timer -= delta
 	move_and_slide()
+	if cut_push_timer <= 0.0:
+		cut_push_timer = 0.0
 
 	# Sprite direction
 	if direction != 0.0:
