@@ -634,11 +634,13 @@ size = Vector2(32, 36)
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_cvnsp")
-jump_velocity = 450.0
-jump_cut_multiplier = 0.4
-coyote_time = 0.12
-sabre_move = 15.0
+jump_velocity = null
+jump_cut_multiplier = null
+coyote_time = null
+sabre_move = null
+health = null
 speed = 200
+gravity = null
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=563964044]
 position = Vector2(0, 1)
@@ -663,7 +665,7 @@ animation = &"cut_right"
 autoplay = "idle"
 
 [node name="SabreHitBox" type="Area2D" parent="." index="5" unique_id=44709892]
-collision_layer = 0
+collision_layer = 32
 collision_mask = 24
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SabreHitBox" index="0" unique_id=240753607]
@@ -674,4 +676,5 @@ disabled = true
 [connection signal="animation_finished" from="UpperBody" to="." method="_on_upper_body_animation_finished"]
 [connection signal="frame_changed" from="UpperBody" to="." method="_on_upper_body_frame_changed"]
 [connection signal="animation_finished" from="LowerBody" to="." method="_on_lower_body_animation_finished"]
+[connection signal="area_entered" from="SabreHitBox" to="." method="_on_sabre_hit_box_area_entered"]
 [connection signal="body_entered" from="SabreHitBox" to="." method="_on_sabre_hit_box_body_entered"]

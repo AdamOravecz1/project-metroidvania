@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cpklhsor16jbu"]
+
+[ext_resource type="Script" uid="uid://cjvyjsjx3uiw3" path="res://Scripts/bullet.gd" id="1_oduel"]
+[ext_resource type="Texture2D" uid="uid://ddlakd061t431" path="res://Sprites/Bullet.png" id="1_xjght"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oduel"]
+size = Vector2(10, 6)
+
+[node name="Bullet" type="Area2D" unique_id=1877756975]
+collision_layer = 16
+script = ExtResource("1_oduel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=745406543]
+shape = SubResource("RectangleShape2D_oduel")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1964745927]
+texture = ExtResource("1_xjght")
+
+[node name="Timer" type="Timer" parent="." unique_id=1172957383]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

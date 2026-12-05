@@ -7,19 +7,20 @@ var can_shoot := true
 
 @onready var player_checker: Area2D = $PlayerChecker
 @onready var shoot_range: Area2D = $ShootRange
+@onready var shooting_point: Node2D = $ShootingPoint
 
+@onready var shooting_point_x = shooting_point.position.x
 
 
 func _physics_process(delta: float) -> void:
 	#print("march: ", march, "\nsees_player: ", sees_player, "\nplayer_in_shooting_range: ", player_in_shooting_range)
-
-		
 	var current_animation = animated_sprite.animation
 	var is_aiming = current_animation == "aim" or current_animation == "aim_from_loading"
 
 	if player_in_shooting_range and can_shoot:
 		if is_aiming:
 			animated_sprite.play("shoot")
+			_shoot()
 			can_shoot = false
 
 	elif sees_player:
@@ -42,6 +43,8 @@ func _physics_process(delta: float) -> void:
 	velocity.x = direction * speed
 	velocity.y += gravity * delta
 	move_and_slide()
+	
+	
 
 
 func _get_player_direction() -> int:
@@ -59,6 +62,10 @@ func _resume_marching() -> void:
 	else:
 		animated_sprite.play("march")
 		speed = SPEED
+		
+func _shoot():
+	shooting_point.position.x = abs(shooting_point_x) * direction
+	main.create_bullet(direction, shooting_point.global_position, 3)
 
 
 func _on_player_checker_body_entered(body: Node2D) -> void:
@@ -85,6 +92,7 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		"aim_from_loading":
 			if player_in_shooting_range:
 				animated_sprite.play("shoot")
+				_shoot()
 			else:
 				can_shoot = true
 

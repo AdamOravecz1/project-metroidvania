@@ -147,3 +147,12 @@ func animate(animation: String) -> void:
 func _on_sabre_hit_box_body_entered(body: Node2D) -> void:
 	if body.has_method("hit"):
 		body.hit(1)
+		
+func _on_sabre_hit_box_area_entered(area: Area2D) -> void:
+	if area.has_method("ricochet"):
+		area.ricochet(4)
+
+
+	
+func hit(damage):
+	print("got_hit: ", damage)

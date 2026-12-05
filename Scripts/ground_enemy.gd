@@ -3,6 +3,7 @@ extends Entity
 
 @onready var player := get_tree().get_first_node_in_group("Player")
 
+
 @onready var left_chasm: RayCast2D = $MovementRays/LeftChasm
 @onready var right_chasm: RayCast2D = $MovementRays/RightChasm
 @onready var left_wall: RayCast2D = $MovementRays/LeftWall
@@ -30,7 +31,7 @@ func _process(delta: float) -> void:
 		animated_sprite.flip_h = false
 		
 func hit(n):
-	health -= 1
+	health -= n
 	if health <= 0:
 		death()
 		
