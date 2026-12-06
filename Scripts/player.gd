@@ -1,5 +1,7 @@
 extends Entity
 
+@onready var spark_scene = preload("res://Scenes/spark.tscn")
+
 @export var jump_velocity: float = 450.0
 @export var jump_cut_multiplier: float = 0.4
 @export var coyote_time: float = 0.12
@@ -20,7 +22,6 @@ var cut_push_direction: float = 0.0
 @onready var cape_front: AnimatedSprite2D = $CapeFront
 @onready var camera: Camera2D = $Camera2D
 @onready var sabre_area: CollisionShape2D = $SabreHitBox/CollisionShape2D
-
 
 
 func _physics_process(delta: float) -> void:
@@ -151,6 +152,10 @@ func _on_sabre_hit_box_body_entered(body: Node2D) -> void:
 func _on_sabre_hit_box_area_entered(area: Area2D) -> void:
 	if area.has_method("ricochet"):
 		area.ricochet(4)
+		var spark = spark_scene.instantiate()
+		get_parent().add_child(spark)
+		spark.global_position = area.global_position
+		spark.emitting = true
 
 
 	

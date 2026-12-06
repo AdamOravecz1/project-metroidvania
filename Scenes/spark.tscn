@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://ine5ren673ek"]
+
+[ext_resource type="Texture2D" uid="uid://bqajdq38ip8li" path="res://Sprites/Spark.png" id="1_ygcql"]
+
+[sub_resource type="Curve" id="Curve_y6piv"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_wd3er"]
+curve = SubResource("Curve_y6piv")
+
+[sub_resource type="Curve" id="Curve_ygcql"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 47.19101), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_y6piv"]
+curve = SubResource("Curve_ygcql")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dbcy5"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 99.99999
+linear_accel_curve = SubResource("CurveTexture_y6piv")
+alpha_curve = SubResource("CurveTexture_wd3er")
+
+[sub_resource type="Animation" id="Animation_avho1"]
+resource_name = "delete"
+length = 3.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ygcql"]
+_data = {
+&"delete": SubResource("Animation_avho1")
+}
+
+[node name="Spark" type="GPUParticles2D" unique_id=194574663]
+emitting = false
+amount = 6
+texture = ExtResource("1_ygcql")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_dbcy5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1340668624]
+libraries/ = SubResource("AnimationLibrary_ygcql")
+autoplay = &"delete"

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bxvxa2tvufyjc"]
+
+[ext_resource type="Texture2D" uid="uid://dfchvrpd2dldi" path="res://Sprites/LightCircle.png" id="1_o4qwa"]
+[ext_resource type="Script" uid="uid://by40vmpjmplc6" path="res://Scripts/light_circle.gd" id="2_rafdy"]
+
+[node name="LightCircle" type="PointLight2D" unique_id=1632138128]
+color = Color(1, 0.8258333, 0.45, 1)
+texture = ExtResource("1_o4qwa")
+script = ExtResource("2_rafdy")

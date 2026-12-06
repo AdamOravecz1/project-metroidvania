@@ -1,10 +1,11 @@
 extends Area2D
 
-@export var speed := 400
-@export var damage := 5
+@export var speed := 600
+@export var damage := 0
 
 @onready var sprite: Sprite2D = $Sprite
 @onready var timer: Timer = $Timer
+
 
 var direction = 0
 

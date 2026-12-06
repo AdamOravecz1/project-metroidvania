@@ -5,7 +5,6 @@ extends GroundEnemy
 @onready var SPEED := speed
 var sees_player := false
 var player_in_shooting_range := false
-var can_shoot := true
 
 @onready var player_checker: Area2D = $PlayerChecker
 @onready var shoot_range: Area2D = $ShootRange
@@ -19,11 +18,10 @@ func _physics_process(delta: float) -> void:
 	var current_animation = animated_sprite.animation
 	var is_aiming = current_animation == "aim" or current_animation == "aim_from_loading"
 
-	if player_in_shooting_range and can_shoot:
+	if player_in_shooting_range and not animated_sprite.is_playing():
 		if is_aiming:
 			animated_sprite.play("shoot")
 			_shoot()
-			can_shoot = false
 
 	elif sees_player:
 		if current_animation == "march":
@@ -99,8 +97,7 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 			if player_in_shooting_range:
 				animated_sprite.play("shoot")
 				_shoot()
-			else:
-				can_shoot = true
+
 
 		"cancel_aim":
 			_resume_marching()
@@ -122,7 +119,6 @@ func _on_shoot_range_body_entered(body: Node2D) -> void:
 func _on_shoot_range_body_exited(body: Node2D) -> void:
 	if body == player:
 		player_in_shooting_range = false
-		can_shoot = true
 
 func death():
 	super.death()
