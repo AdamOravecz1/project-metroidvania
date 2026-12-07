@@ -14,6 +14,10 @@ extends Entity
 var direction := -1
 
 func _process(delta: float) -> void:
+	# Gravity
+	if not is_on_floor():
+		velocity.y += gravity * delta
+		
 	if health <= 0:
 		return
 	if direction == -1 and not left_chasm.is_colliding():
@@ -30,15 +34,12 @@ func _process(delta: float) -> void:
 		direction = -1
 		animated_sprite.flip_h = false
 		
-func hit(n):
-	health -= n
-	if health <= 0:
-		death()
+
 		
 func death():
+	super.death()
 	animated_sprite.play("death")
-	speed = 0
-	collision_layer = 0
+
 	
 	left_chasm.queue_free()
 	right_chasm.queue_free()

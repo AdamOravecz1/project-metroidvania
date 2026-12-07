@@ -22,12 +22,12 @@ collision_mask = 3
 
 [node name="LeftChasm" type="RayCast2D" parent="MovementRays" index="2" unique_id=1963899947]
 position = Vector2(-31, 27)
-target_position = Vector2(0, 17)
+target_position = Vector2(0, 30)
 collision_mask = 3
 
 [node name="RightChasm" type="RayCast2D" parent="MovementRays" index="3" unique_id=650579567]
 position = Vector2(31, 27)
-target_position = Vector2(0, 17)
+target_position = Vector2(0, 30)
 collision_mask = 3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2" unique_id=1979525375]

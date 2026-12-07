@@ -5,26 +5,30 @@ extends GroundEnemy
 @onready var SPEED := speed
 var sees_player := false
 var player_in_shooting_range := false
+var player_to_close := false
 
 @onready var player_checker: Area2D = $PlayerChecker
 @onready var shoot_range: Area2D = $ShootRange
+@onready var player_closeness_checker: Area2D = $PlayerClosenessChecker
 @onready var shooting_point: Node2D = $ShootingPoint
 
 @onready var shooting_point_x = shooting_point.position.x
 
 
 func _physics_process(delta: float) -> void:
-	#print("march: ", march, "\nsees_player: ", sees_player, "\nplayer_in_shooting_range: ", player_in_shooting_range)
 	var current_animation = animated_sprite.animation
 	var is_aiming = current_animation == "aim" or current_animation == "aim_from_loading"
+	
+	if player_to_close and animated_sprite.animation == "retreat":
+		speed = -SPEED
 
-	if player_in_shooting_range and not animated_sprite.is_playing():
+	elif player_in_shooting_range and not animated_sprite.is_playing():
 		if is_aiming:
 			animated_sprite.play("shoot")
 			_shoot()
 
 	elif sees_player:
-		if current_animation == "march":
+		if current_animation == "march" or current_animation == "retreat":
 			animated_sprite.play("aim")
 
 	else:
@@ -35,15 +39,12 @@ func _physics_process(delta: float) -> void:
 	if player_in_shooting_range:
 		_face_player()
 
-	elif sees_player and current_animation != "shoot" and current_animation != "turn":
+	elif sees_player and current_animation != "shoot" and current_animation != "turn" and current_animation != "retreat":
 		if _get_player_direction() != direction:
 			animated_sprite.play("turn")
 
+	apply_entity_movement(delta, direction * speed)
 
-	velocity.x = direction * speed
-	velocity.y += gravity * delta
-	move_and_slide()
-	
 	
 
 
@@ -69,7 +70,7 @@ func _shoot():
 	var smoke = smoke_particles_scene.instantiate()
 	get_parent().add_child(smoke)
 	smoke.global_position = shooting_point.global_position
-	smoke.emitting = true
+
 
 
 func _on_player_checker_body_entered(body: Node2D) -> void:
@@ -103,7 +104,9 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 			_resume_marching()
 
 		"shoot":
-			if sees_player:
+			if player_to_close:
+				animated_sprite.play("retreat")
+			elif sees_player:
 				animated_sprite.play("aim_from_loading")
 			else:
 				_resume_marching()
@@ -124,3 +127,14 @@ func death():
 	super.death()
 	player_checker.queue_free()
 	shoot_range.queue_free()
+	player_closeness_checker.queue_free()
+
+
+func _on_player_closeness_checker_body_entered(body: Node2D) -> void:
+	if body == player:
+		player_to_close = true
+
+func _on_player_closeness_checker_body_exited(body: Node2D) -> void:
+	if body == player:
+		player_to_close = false
+		speed = 0
