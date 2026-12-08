@@ -28,8 +28,7 @@ func _on_timer_timeout() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("hit"):
-		var dir = 1 if body.global_position > global_position else -1
-		body.hit(damage, Vector2(dir*100, -100))
+		body.hit(damage, Vector2(direction*100, -100))
 	queue_free()
 	
 func ricochet(against):

@@ -26,10 +26,13 @@ func hit(damage, knockback := Vector2.ZERO):
 func add_blood_particle(pos: Vector2, direction: float) -> void:
 	var base_angle = 0.0 if direction >= 0.0 else PI
 
-	for angle_offset in [-40.0, 0.0, 20.0]:
+	for i in range(3):
 		var blood_particle = blood_particle_scene.instantiate()
 		get_parent().add_child(blood_particle)
 		blood_particle.global_position = pos
+
+		var angle_offset = randf_range(-25.0, 25.0)
+
 		blood_particle.setup(base_angle + deg_to_rad(angle_offset))
 
 func death():

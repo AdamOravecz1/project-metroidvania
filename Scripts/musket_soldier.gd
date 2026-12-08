@@ -10,7 +10,7 @@ var player_to_close := false
 @onready var player_checker: Area2D = $PlayerChecker
 @onready var shoot_range: Area2D = $ShootRange
 @onready var player_closeness_checker: Area2D = $PlayerClosenessChecker
-@onready var shooting_point: Node2D = $ShootingPoint
+@onready var shooting_point: Marker2D = $ShootingPoint
 
 @onready var shooting_point_x = shooting_point.position.x
 

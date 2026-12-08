@@ -13,7 +13,7 @@ script = ExtResource("1_xm0wu")
 shape = SubResource("RectangleShape2D_wn5vl")
 
 [node name="Timer" type="Timer" parent="." unique_id=371670672]
-wait_time = 0.009999999999999998
+wait_time = 0.05
 autostart = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

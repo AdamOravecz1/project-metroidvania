@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bxvxa2tvufyjc" path="res://Scenes/light_circle.tscn" id="2_kt5em"]
 [ext_resource type="Shader" uid="uid://drftldnunh6s8" path="res://Shaders/night_sky.gdshader" id="2_wsor3"]
 [ext_resource type="Texture2D" uid="uid://457waqe6seni" path="res://Sprites/BridgeSpriteSheet.png" id="3_048ht"]
+[ext_resource type="Script" uid="uid://bxv1b4s7wpa31" path="res://Scripts/blood_mask_painter.gd" id="3_vld22"]
 [ext_resource type="Texture2D" uid="uid://bflftbfnr17rj" path="res://Sprites/BridgeTowerBGSpriteSheet.png" id="4_f8kgq"]
 [ext_resource type="Shader" uid="uid://bwa36siesc8w1" path="res://Shaders/blood_on_wall.gdshader" id="4_to4tw"]
 [ext_resource type="PackedScene" uid="uid://is121be5snbp" path="res://Scenes/player.tscn" id="4_w6b2q"]
@@ -29,11 +30,9 @@ shader_parameter/cloud_density = 0.6610000313975
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vld22"]
 shader = ExtResource("4_to4tw")
+shader_parameter/blood_origin = Vector2(0, 0)
+shader_parameter/blood_size = Vector2(2048, 2048)
 shader_parameter/blood_color = Color(0.65, 0.02, 0.02, 1)
-shader_parameter/pixel_size = 1.0
-shader_parameter/hit_count = 0
-shader_parameter/hit_positions = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/hit_seeds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jjvhh"]
 texture = ExtResource("2_8fgab")
@@ -85,11 +84,9 @@ sources/1 = SubResource("TileSetAtlasSource_4fim4")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_to4tw"]
 shader = ExtResource("4_to4tw")
+shader_parameter/blood_origin = Vector2(0, 0)
+shader_parameter/blood_size = Vector2(2048, 2048)
 shader_parameter/blood_color = Color(0.65, 0.02, 0.02, 1)
-shader_parameter/pixel_size = 1.0
-shader_parameter/hit_count = 0
-shader_parameter/hit_positions = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/hit_seeds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bo1nx"]
 texture = ExtResource("3_048ht")
@@ -279,6 +276,15 @@ script = ExtResource("1_wsor3")
 light_scene = ExtResource("2_kt5em")
 target_atlas_coords = Vector2i(1, 3)
 
+[node name="BloodMaskViewport" type="SubViewport" parent="." unique_id=856322390]
+transparent_bg = true
+size = Vector2i(6528, 2048)
+render_target_clear_mode = 1
+render_target_update_mode = 1
+
+[node name="BloodMaskPainter" type="Node2D" parent="BloodMaskViewport" unique_id=2099205822]
+script = ExtResource("3_vld22")
+
 [node name="Background" type="CanvasLayer" parent="." unique_id=170161086]
 layer = -1
 
@@ -465,14 +471,15 @@ position = Vector2(2015, -183)
 platform_length = 100
 
 [node name="MusketSoldier" parent="." unique_id=834123078 instance=ExtResource("9_dgpy2")]
-position = Vector2(991, -165)
+position = Vector2(2187, -180)
 
 [node name="Player" parent="." unique_id=1422459062 instance=ExtResource("4_w6b2q")]
-position = Vector2(1734, -157)
+position = Vector2(1874, -174)
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=1776413635]
 
 [node name="FGTileMap" type="TileMapLayer" parent="." unique_id=1325428918]
+visible = false
 light_mask = 0
 z_index = 1
 tile_map_data = PackedByteArray("AAAOAO//AAAAAAAAAAAOAPD/AAAAAAEAAAARAO//AAACAAAAAAARAPD/AAACAAEAAAAPAPD/AAABAAEAAAAQAPD/AAABAAEAAAAPAPH/AAABAAMAAAAQAPH/AAABAAMAAAAOAPH/AAAEAAYAAAARAPH/AAAGAAYAAAAPAPL/AAAFAAIAAAAQAPL/AAAFAAIAAAARAPL/AAAGAAMAAAAOAPL/AAAAAAMAAAAPAPP/AAAFAAMAAAAQAPP/AAAFAAMAAAARAPP/AAACAAYAAAAOAPP/AAAAAAYAAAAOAPT/AAAAAAIAAAAPAPT/AAABAAIAAAAQAPT/AAABAAIAAAARAPT/AAACAAIAAAAPAPX/AAABAAMAAAAQAPX/AAABAAMAAAAOAPX/AAAEAAYAAAARAPX/AAABAAMAAAAOAPb/AAAAAAIAAAAOAPf/AAABAAQAAAAOAPj/AAABAAUAAAAPAPb/AAABAAIAAAAPAPf/AAABAAMAAAAQAPb/AAABAAIAAAAQAPf/AAABAAMAAAARAPb/AAACAAMAAAARAPf/AAAGAAYAAAAOAP3/AAAAAAMAAAAPAPv/AAABAAIAAAAPAP3/AAAFAAIAAAAQAPv/AAABAAIAAAAQAP3/AAAFAAIAAAARAPv/AAAGAAIAAAARAP3/AAAGAAMAAAAOAP7/AAAEAAQAAAAOAP//AAAEAAUAAAAPAP7/AAAFAAMAAAAPAP//AAABAAIAAAAQAP7/AAAFAAMAAAAQAP//AAABAAIAAAARAP7/AAAGAAQAAAARAP//AAAGAAUAAAASAPb/AAADAAMAAAATAPb/AAADAAMAAAAUAPb/AAADAAMAAAASAPT/AAADAAIAAAATAPT/AAADAAIAAAAUAPT/AAADAAIAAAASAPX/AAABAAMAAAATAPX/AAABAAMAAAAUAPX/AAABAAMAAAAOAPz/AAAEAAYAAAAPAPz/AAABAAMAAAAQAPz/AAABAAMAAAARAPz/AAAGAAYAAAAOAAEAAAAAAAMAAAAOAAIAAAAAAAYAAAAOAAMAAAAAAAIAAAAOAAQAAAAEAAYAAAAOAAUAAAAAAAMAAAAOAAYAAAAAAAYAAAAOAAcAAAAAAAIAAAAOAAgAAAAEAAYAAAAOAAkAAAAAAAMAAAAOAAoAAAAAAAYAAAAOAAsAAAAAAAIAAAAOAAwAAAAEAAYAAAAPAAEAAAAFAAIAAAAPAAIAAAAFAAMAAAAPAAMAAAABAAIAAAAPAAQAAAABAAMAAAAPAAUAAAAFAAIAAAAPAAYAAAAFAAMAAAAPAAcAAAABAAIAAAAPAAgAAAABAAMAAAAPAAkAAAAFAAIAAAAPAAoAAAAFAAMAAAAPAAsAAAABAAIAAAAPAAwAAAABAAMAAAAQAAEAAAAFAAIAAAAQAAIAAAAFAAMAAAAQAAMAAAABAAIAAAAQAAQAAAABAAMAAAAQAAUAAAAFAAIAAAAQAAYAAAAFAAMAAAAQAAcAAAABAAIAAAAQAAgAAAABAAMAAAAQAAkAAAAFAAIAAAAQAAoAAAAFAAMAAAAQAAsAAAABAAIAAAAQAAwAAAABAAMAAAARAAEAAAAGAAMAAAARAAIAAAACAAYAAAARAAMAAAAGAAIAAAARAAQAAAAGAAYAAAARAAUAAAAGAAMAAAARAAYAAAACAAYAAAARAAcAAAAGAAIAAAARAAgAAAAGAAYAAAARAAkAAAAGAAMAAAARAAoAAAACAAYAAAARAAsAAAAGAAIAAAARAAwAAAAGAAYAAAAOAAAAAAAEAAYAAAARAAAAAAAGAAYAAAAPAAAAAAABAAMAAAAQAAAAAAABAAMAAAAPAPn/AAAFAAIAAAAPAPr/AAAFAAMAAAAQAPn/AAAFAAIAAAAQAPr/AAAFAAMAAAARAPn/AAAGAAMAAAARAPr/AAACAAYAAAAOAPr/AAAAAAYAAAAOAPv/AAAAAAIAAAAOAPn/AAAAAAUAAAAPAPj/AAABAAMAAAAQAPj/AAABAAMAAAARAPj/AAAGAAYAAAA=")
@@ -538,6 +545,12 @@ position = Vector2(2036, -241)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="FGTileMap/PlayerEnterChecker" unique_id=473650132]
 position = Vector2(-215, -129)
 polygon = PackedVector2Array(1, -1730, 0, 1523, 454, 1523, 454, -1730, 467, -1730, 467, -1765, 360, -1765, 360, -1729, 94, -1730, 94, -1765, -13, -1765, -13, -1730)
+
+[node name="MapBoundsTopLeft" type="Marker2D" parent="." unique_id=350359062]
+position = Vector2(-115, -2178)
+
+[node name="MapBoundsBottomRight" type="Marker2D" parent="." unique_id=1344057506]
+position = Vector2(6836, 1875)
 
 [connection signal="body_entered" from="FGTileMap/PlayerEnterChecker" to="." method="_on_player_enter_checker_body_entered"]
 [connection signal="body_exited" from="FGTileMap/PlayerEnterChecker" to="." method="_on_player_enter_checker_body_exited"]

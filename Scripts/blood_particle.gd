@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var speed := 300.0
-@export var gravity := 300.0
+@export var gravity := 400.0
 
 var amount_splattered := 0
 
@@ -20,7 +20,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_timer_timeout() -> void:
-	get_tree().current_scene.add_blood(global_position)
+	get_tree().current_scene.add_blood_hit(global_position)
 	amount_splattered += 1
-	if amount_splattered >= 5:
+	if amount_splattered >= 4:
 		queue_free()
