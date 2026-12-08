@@ -1,6 +1,8 @@
 class_name Entity
 extends CharacterBody2D
 
+@onready var blood_particle_scene = preload("res://Scenes/blood_particle.tscn")
+
 @onready var main := get_tree().current_scene
 
 @export var health := 5
@@ -9,12 +11,26 @@ extends CharacterBody2D
 
 var knockback_velocity := Vector2.ZERO
 
+
+
 func hit(damage, knockback := Vector2.ZERO):
-	print(self)
 	health -= damage
 	knockback_velocity = knockback
+
+	var blood_position = global_position
+	call_deferred("add_blood_particle", global_position, knockback.x)
+
 	if health <= 0:
 		death()
+		
+func add_blood_particle(pos: Vector2, direction: float) -> void:
+	var base_angle = 0.0 if direction >= 0.0 else PI
+
+	for angle_offset in [-40.0, 0.0, 20.0]:
+		var blood_particle = blood_particle_scene.instantiate()
+		get_parent().add_child(blood_particle)
+		blood_particle.global_position = pos
+		blood_particle.setup(base_angle + deg_to_rad(angle_offset))
 
 func death():
 	speed = 0

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dt7oe8evb56du"]
+
+[ext_resource type="Script" uid="uid://bcayjdr563d5p" path="res://Scripts/blood_particle.gd" id="1_xm0wu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wn5vl"]
+size = Vector2(4, 4)
+
+[node name="BloodParticle" type="CharacterBody2D" unique_id=1795604341]
+collision_layer = 0
+script = ExtResource("1_xm0wu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=22794645]
+shape = SubResource("RectangleShape2D_wn5vl")
+
+[node name="Timer" type="Timer" parent="." unique_id=371670672]
+wait_time = 0.009999999999999998
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
