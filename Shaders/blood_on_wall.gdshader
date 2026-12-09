@@ -3,6 +3,8 @@ shader_type canvas_item;
 
 uniform sampler2D blood_mask : filter_nearest, repeat_disable;
 
+uniform sampler2D protection_mask : filter_nearest, repeat_disable;
+
 uniform vec2 blood_origin = vec2(0.0);
 uniform vec2 blood_size = vec2(2048.0);
 
@@ -17,6 +19,7 @@ void vertex() {
 
 
 void fragment() {
+
 	vec4 original = texture(TEXTURE, UV);
 
 	if (original.a <= 0.0) {
@@ -30,6 +33,9 @@ void fragment() {
 			* step(mask_uv.y, 1.0);
 
 		float blood = texture(blood_mask, mask_uv).a * inside;
+		float protected = texture(protection_mask, mask_uv).a;
+
+		blood *= 1.0 - protected;
 
 		float brightness = dot(
 			original.rgb,
@@ -45,4 +51,6 @@ void fragment() {
 			blood * blood_color.a
 		);
 	}
+
 }
+

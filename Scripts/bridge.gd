@@ -15,6 +15,9 @@ var bullet_scene = preload("res://Scenes/bullet.tscn")
 @onready var blood_viewport: SubViewport = $BloodMaskViewport
 @onready var blood_painter: Node2D = $BloodMaskViewport/BloodMaskPainter
 
+@onready var protection_viewport: SubViewport = $BloodProtectionViewport
+@onready var blood_protection_painter: Node2D = $BloodProtectionViewport/BloodProtectionPainter
+
 @onready var bounds_top_left: Marker2D = $MapBoundsTopLeft
 @onready var bounds_bottom_right: Marker2D = $MapBoundsBottomRight
 
@@ -28,6 +31,7 @@ var map_size: Vector2
 func _ready() -> void:
 	setup_map_bounds()
 	setup_blood_shader()
+	setup_blood_protection()
 
 	background_material = bg_tile_map.material as ShaderMaterial
 	ground_material = tile_map.material as ShaderMaterial
@@ -37,7 +41,6 @@ func _ready() -> void:
 
 func setup_map_bounds() -> void:
 	map_origin = bounds_top_left.global_position
-
 	map_size = bounds_bottom_right.global_position - map_origin
 
 	if map_size.x <= 0.0 or map_size.y <= 0.0:
@@ -50,6 +53,10 @@ func setup_map_bounds() -> void:
 	)
 
 	blood_painter.world_origin = map_origin
+	
+	protection_viewport.size = blood_viewport.size
+	blood_protection_painter.world_origin = map_origin
+	
 
 	print("Blood map origin: ", map_origin)
 	print("Blood map size: ", map_size)
@@ -72,6 +79,48 @@ func setup_blood_shader() -> void:
 		material.set_shader_parameter("blood_mask", blood_texture)
 		material.set_shader_parameter("blood_origin", map_origin)
 		material.set_shader_parameter("blood_size", map_size)
+		
+		
+
+func setup_blood_protection() -> void:
+	for cell in bg_tile_map.get_used_cells():
+		var tile_data = bg_tile_map.get_cell_tile_data(cell)
+
+		if tile_data == null:
+			continue
+
+		var polygon_count = tile_data.get_collision_polygons_count(1)
+
+		for i in range(polygon_count):
+			var polygon = tile_data.get_collision_polygon_points(1, i)
+
+
+			var world_polygon := PackedVector2Array()
+			var tile_center = bg_tile_map.map_to_local(cell)
+			
+			print("Tile center: ", tile_center)
+			print("Polygon: ", polygon)
+			print("Tile size: ", bg_tile_map.tile_set.tile_size)
+
+			for point in polygon:
+				var world_point = bg_tile_map.to_global(tile_center + point)
+				world_polygon.append(world_point)
+
+			blood_protection_painter.add_polygon(world_polygon)
+
+	var materials: Array[ShaderMaterial] = [
+		bg_tile_map.material as ShaderMaterial,
+		tile_map.material as ShaderMaterial
+	]
+
+	for mat in materials:
+		if mat == null:
+			continue
+
+		mat.set_shader_parameter(
+			"protection_mask",
+			protection_viewport.get_texture()
+		)
 
 
 func setup_lights() -> void:
