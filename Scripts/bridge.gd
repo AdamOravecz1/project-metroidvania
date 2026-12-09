@@ -56,11 +56,6 @@ func setup_map_bounds() -> void:
 	
 	protection_viewport.size = blood_viewport.size
 	blood_protection_painter.world_origin = map_origin
-	
-
-	print("Blood map origin: ", map_origin)
-	print("Blood map size: ", map_size)
-	print("Blood map end: ", map_origin + map_size)
 
 
 func setup_blood_shader() -> void:
@@ -98,9 +93,6 @@ func setup_blood_protection() -> void:
 			var world_polygon := PackedVector2Array()
 			var tile_center = bg_tile_map.map_to_local(cell)
 			
-			print("Tile center: ", tile_center)
-			print("Polygon: ", polygon)
-			print("Tile size: ", bg_tile_map.tile_set.tile_size)
 
 			for point in polygon:
 				var world_point = bg_tile_map.to_global(tile_center + point)

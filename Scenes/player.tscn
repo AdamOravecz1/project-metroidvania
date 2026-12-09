@@ -643,28 +643,33 @@ health = 50000
 speed = 200
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=563964044]
-position = Vector2(0, 1)
+position = Vector2(0, -23)
 shape = SubResource("RectangleShape2D_x3wgy")
 
 [node name="Camera2D" type="Camera2D" parent="." index="1" unique_id=1779593453]
+position = Vector2(0, -24)
 position_smoothing_enabled = true
 
 [node name="UpperBody" type="AnimatedSprite2D" parent="." index="2" unique_id=691549496]
+position = Vector2(0, -24)
 sprite_frames = SubResource("SpriteFrames_3smsa")
-animation = &"cut_right"
+animation = &"cut_left"
 autoplay = "idle"
 
 [node name="LowerBody" type="AnimatedSprite2D" parent="." index="3" unique_id=783194206]
+position = Vector2(0, -24)
 sprite_frames = SubResource("SpriteFrames_8erm5")
 animation = &"cut_left"
 autoplay = "idle"
 
 [node name="CapeFront" type="AnimatedSprite2D" parent="." index="4" unique_id=1703907915]
+position = Vector2(0, -24)
 sprite_frames = SubResource("SpriteFrames_f1ek2")
 animation = &"cut_right"
 autoplay = "idle"
 
 [node name="SabreHitBox" type="Area2D" parent="." index="5" unique_id=44709892]
+position = Vector2(0, -24)
 collision_layer = 32
 collision_mask = 24
 

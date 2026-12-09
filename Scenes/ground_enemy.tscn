@@ -9,6 +9,7 @@ collision_mask = 3
 script = ExtResource("2_gufma")
 
 [node name="MovementRays" type="Node2D" parent="." index="1" unique_id=878195123]
+position = Vector2(0, -33)
 
 [node name="LeftWall" type="RayCast2D" parent="MovementRays" index="0" unique_id=1114659128]
 position = Vector2(-13, 12)
@@ -31,3 +32,6 @@ target_position = Vector2(0, 30)
 collision_mask = 3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2" unique_id=1979525375]
+
+[node name="DamageLayer" type="AnimatedSprite2D" parent="." index="3" unique_id=16548669]
+visible = false

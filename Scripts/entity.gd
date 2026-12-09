@@ -13,12 +13,12 @@ var knockback_velocity := Vector2.ZERO
 
 
 
-func hit(damage, knockback := Vector2.ZERO):
+func hit(damage, knockback := Vector2.ZERO, hit_pos := Vector2.ZERO):
+	add_damage_layer()
 	health -= damage
 	knockback_velocity = knockback
 
-	var blood_position = global_position
-	call_deferred("add_blood_particle", global_position, knockback.x)
+	call_deferred("add_blood_particle", hit_pos, knockback.x)
 
 	if health <= 0:
 		death()
@@ -34,6 +34,9 @@ func add_blood_particle(pos: Vector2, direction: float) -> void:
 		var angle_offset = randf_range(-25.0, 25.0)
 
 		blood_particle.setup(base_angle + deg_to_rad(angle_offset))
+		
+func add_damage_layer():
+	pass
 
 func death():
 	speed = 0

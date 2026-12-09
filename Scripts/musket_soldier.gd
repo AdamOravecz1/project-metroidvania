@@ -55,6 +55,7 @@ func _get_player_direction() -> int:
 func _face_player() -> void:
 	direction = _get_player_direction()
 	animated_sprite.flip_h = direction == 1
+	damage_layer.flip_h = direction == 1
 	
 func _resume_marching() -> void:
 	if sees_player:
@@ -138,3 +139,9 @@ func _on_player_closeness_checker_body_exited(body: Node2D) -> void:
 	if body == player:
 		player_to_close = false
 		speed = 0
+
+
+func _on_animated_sprite_2d_animation_changed() -> void:
+	if animated_sprite:
+		var current_animation = animated_sprite.animation
+		damage_layer.play(current_animation)

@@ -10,6 +10,8 @@ extends Entity
 @onready var right_wall: RayCast2D = $MovementRays/RightWall
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var damage_layer: AnimatedSprite2D = $DamageLayer
+
 
 var direction := -1
 
@@ -23,19 +25,25 @@ func _process(delta: float) -> void:
 	if direction == -1 and not left_chasm.is_colliding():
 		direction = 1
 		animated_sprite.flip_h = true
+		damage_layer.flip_h = true
 	elif direction == 1 and not right_chasm.is_colliding():
 		direction = -1
+		damage_layer.flip_h = false
 		animated_sprite.flip_h = false
 		
 	if direction == -1 and left_wall.is_colliding():
 		direction = 1
+		damage_layer.flip_h = true
 		animated_sprite.flip_h = true
 	elif direction == 1 and right_wall.is_colliding():
 		direction = -1
+		damage_layer.flip_h = false
 		animated_sprite.flip_h = false
 		
+func add_damage_layer():
+	damage_layer.visible = true
 
-		
+
 func death():
 	super.death()
 	animated_sprite.play("death")
