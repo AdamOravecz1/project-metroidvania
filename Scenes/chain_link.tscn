@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cn40ij3xh5dwc"]
+
+[ext_resource type="Texture2D" uid="uid://lbce8e2rabun" path="res://Sprites/ChainLinks.png" id="1_7osm1"]
+[ext_resource type="Script" uid="uid://c0avr2k1yfeet" path="res://Scripts/chain_link.gd" id="1_au3xt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4qutg"]
+size = Vector2(4, 6)
+
+[node name="ChainLink" type="RigidBody2D" unique_id=1538453813]
+collision_layer = 0
+collision_mask = 4
+mass = 10.0
+script = ExtResource("1_au3xt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1736055087]
+visible = false
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_4qutg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1115050803]
+texture = ExtResource("1_7osm1")
+hframes = 8
+vframes = 3
+frame = 11
