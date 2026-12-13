@@ -2,6 +2,7 @@
 extends RigidBody2D
 @onready var sprite: Sprite2D = $Sprite2D
 
+var chain_index := 0
 
 @export_enum("Back:3", "Front:11") var starting_frame: int = 11:
 	set(value):
@@ -38,7 +39,10 @@ func _process(_delta):
 		sprite.frame = starting_frame + 4
 		
 
-	if position.x > 2 or position.x < -2:
+	var expected_distance = chain_index * 4
+	var distance = position.length()
+
+	if distance > expected_distance + 1:
 		collision_mask = 0
 	else:
-		collision_mask = 4
+		collision_mask = 5

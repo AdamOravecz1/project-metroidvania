@@ -36,8 +36,7 @@ func generate_chain():
 		else:
 			link.starting_frame = 3 # Back
 
-		#if i == chain_length - 1:
-			#link.collision_mask = 5
+		link.chain_index = i
 
 		add_child(link)
 
