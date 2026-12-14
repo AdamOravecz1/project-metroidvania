@@ -120,8 +120,12 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_pe3pi"]
+radius = 9.0
+
 [node name="HangingLamp" type="RigidBody2D" unique_id=1519158570]
 collision_layer = 0
+collision_mask = 65
 script = ExtResource("1_vwilv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2084060579]
@@ -132,7 +136,17 @@ shape = SubResource("CircleShape2D_vwilv")
 z_index = 2
 sprite_frames = SubResource("SpriteFrames_73tbu")
 autoplay = "default"
-frame_progress = 0.8553963
+frame_progress = 0.01909985
 
 [node name="LightCircle" parent="." unique_id=1632138128 instance=ExtResource("3_pe3pi")]
 position = Vector2(0, 11)
+
+[node name="PushArea" type="Area2D" parent="." unique_id=1853897381]
+position = Vector2(0, 9)
+collision_layer = 0
+collision_mask = 48
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PushArea" unique_id=1348432751]
+shape = SubResource("CircleShape2D_pe3pi")
+
+[connection signal="area_entered" from="PushArea" to="." method="_on_push_area_area_entered"]

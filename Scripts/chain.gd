@@ -39,7 +39,6 @@ func generate_chain():
 		if lamp and i == chain_length:
 			link = HANGING_LAMP_SCENE.instantiate() as RigidBody2D
 			link.mass = 8
-			link.collision_mask = 65
 
 		else:
 			link = CHAIN_LINK_SCENE.instantiate() as RigidBody2D

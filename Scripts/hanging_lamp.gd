@@ -5,9 +5,8 @@ extends RigidBody2D
 var chain_index := 0
 
 func _process(_delta):
-
 	animated_sprite.global_rotation = 0.0
-	animated_sprite.position = Vector2.ZERO
+	
 
 	var angle = rad_to_deg(rotation)
 
@@ -35,3 +34,14 @@ func _process(_delta):
 		collision_mask = 1
 	else:
 		collision_mask = 65
+		
+func push(direction):
+	linear_velocity = Vector2.ZERO
+	apply_central_impulse(direction)
+
+
+
+func _on_push_area_area_entered(area: Area2D) -> void:
+	var dir = -1 if area.global_position > global_position else 1
+	push(Vector2(dir*1500, 0))
+	
