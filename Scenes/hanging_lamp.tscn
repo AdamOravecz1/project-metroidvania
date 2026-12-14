@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://dy2ay1m28vux0"]
+
+[ext_resource type="Texture2D" uid="uid://mw1kp5frkg3e" path="res://Sprites/HangingLamp.png" id="1_nyo6t"]
+[ext_resource type="Script" uid="uid://docxrritkresj" path="res://Scripts/hanging_lamp.gd" id="1_vwilv"]
+[ext_resource type="PackedScene" uid="uid://bxvxa2tvufyjc" path="res://Scenes/light_circle.tscn" id="3_pe3pi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vwilv"]
+radius = 9.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwilv"]
+atlas = ExtResource("1_nyo6t")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pe3pi"]
+atlas = ExtResource("1_nyo6t")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6p70d"]
+atlas = ExtResource("1_nyo6t")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4rca"]
+atlas = ExtResource("1_nyo6t")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjn8x"]
+atlas = ExtResource("1_nyo6t")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qey2s"]
+atlas = ExtResource("1_nyo6t")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lflcn"]
+atlas = ExtResource("1_nyo6t")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ud8ah"]
+atlas = ExtResource("1_nyo6t")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7gpsc"]
+atlas = ExtResource("1_nyo6t")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvevf"]
+atlas = ExtResource("1_nyo6t")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_73tbu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vwilv")
+}],
+"loop": false,
+"name": &"-135",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pe3pi")
+}],
+"loop": false,
+"name": &"-45",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6p70d")
+}],
+"loop": false,
+"name": &"-90",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w4rca")
+}],
+"loop": false,
+"name": &"135",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjn8x")
+}],
+"loop": false,
+"name": &"180",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qey2s")
+}],
+"loop": false,
+"name": &"45",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lflcn")
+}],
+"loop": false,
+"name": &"90",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ud8ah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7gpsc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvevf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="HangingLamp" type="RigidBody2D" unique_id=1519158570]
+collision_layer = 0
+script = ExtResource("1_vwilv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2084060579]
+position = Vector2(0, 9)
+shape = SubResource("CircleShape2D_vwilv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=629246448]
+z_index = 2
+sprite_frames = SubResource("SpriteFrames_73tbu")
+autoplay = "default"
+frame_progress = 0.8553963
+
+[node name="LightCircle" parent="." unique_id=1632138128 instance=ExtResource("3_pe3pi")]
+position = Vector2(0, 11)

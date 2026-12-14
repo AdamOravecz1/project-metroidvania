@@ -108,6 +108,12 @@ func _physics_process(delta: float) -> void:
 
 	elif lower_body.animation != "cut_right" and lower_body.animation != "cut_left":
 		animate("idle")
+		
+	#Interactive environment
+	if velocity == Vector2.ZERO:
+		set_collision_layer_value(7, false)
+	else:
+		set_collision_layer_value(7, true)
 
 
 func _on_upper_body_animation_finished() -> void:

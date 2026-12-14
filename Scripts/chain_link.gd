@@ -25,24 +25,25 @@ func _process(_delta):
 		sprite.frame = starting_frame
 	elif angle < 67.5 and angle > 22.5:
 		sprite.frame = starting_frame - 1
-	elif angle < 112.5 and angle > 67.5:
-		sprite.frame = starting_frame - 2
-	elif angle < 157.5 and angle > 112.5:
-		sprite.frame = starting_frame - 3
 	elif angle > -67.5 and angle < -22.5:
 		sprite.frame = starting_frame + 1
+	elif angle < 112.5 and angle > 67.5:
+		sprite.frame = starting_frame - 2
 	elif angle > -112.5 and angle < -67.5:
 		sprite.frame = starting_frame + 2
+	elif angle < 157.5 and angle > 112.5:
+		sprite.frame = starting_frame - 3
 	elif angle > -157.5 and angle < -112.5:
 		sprite.frame = starting_frame + 3
 	elif angle < -157.5 or angle > 157.5:
 		sprite.frame = starting_frame + 4
-		
 
 	var expected_distance = chain_index * 4
 	var distance = position.length()
 
-	if distance > expected_distance + 1:
-		collision_mask = 0
-	else:
-		collision_mask = 5
+	if chain_index + 1 == get_parent().chain_length:
+		if distance > expected_distance + .1:
+			collision_mask = 1
+		else:
+			collision_mask = 65
+		

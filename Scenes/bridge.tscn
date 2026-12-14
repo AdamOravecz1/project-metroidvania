@@ -18,6 +18,8 @@
 [ext_resource type="PackedScene" uid="uid://cnh2wyx8101i4" path="res://Scenes/chain.tscn" id="16_aa2wk"]
 [ext_resource type="PackedScene" uid="uid://cn40ij3xh5dwc" path="res://Scenes/chain_link.tscn" id="17_j8e8u"]
 [ext_resource type="Script" uid="uid://c0avr2k1yfeet" path="res://Scripts/chain_link.gd" id="18_p3qdc"]
+[ext_resource type="PackedScene" uid="uid://dy2ay1m28vux0" path="res://Scenes/hanging_lamp.tscn" id="19_xyhg5"]
+[ext_resource type="Script" uid="uid://docxrritkresj" path="res://Scripts/hanging_lamp.gd" id="20_2jsyh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8fgab"]
 shader = ExtResource("2_wsor3")
@@ -484,7 +486,7 @@ show_start = false
 show_end = false
 
 [node name="PlatformShelf9" parent="Platforms" unique_id=2010849095 instance=ExtResource("6_048ht")]
-position = Vector2(2015, -183)
+position = Vector2(2016, -159)
 platform_length = 100
 
 [node name="MusketSoldier" parent="." unique_id=834123078 instance=ExtResource("9_dgpy2")]
@@ -498,7 +500,7 @@ position = Vector2(1935, -273)
 [node name="FGTileMap" type="TileMapLayer" parent="." unique_id=1325428918]
 visible = false
 light_mask = 0
-z_index = 1
+z_index = 3
 tile_map_data = PackedByteArray("AAAOAO//AAAAAAAAAAAOAPD/AAAAAAEAAAARAO//AAACAAAAAAARAPD/AAACAAEAAAAPAPD/AAABAAEAAAAQAPD/AAABAAEAAAAPAPH/AAABAAMAAAAQAPH/AAABAAMAAAAOAPH/AAAEAAYAAAARAPH/AAAGAAYAAAAPAPL/AAAFAAIAAAAQAPL/AAAFAAIAAAARAPL/AAAGAAMAAAAOAPL/AAAAAAMAAAAPAPP/AAAFAAMAAAAQAPP/AAAFAAMAAAARAPP/AAACAAYAAAAOAPP/AAAAAAYAAAAOAPT/AAAAAAIAAAAPAPT/AAABAAIAAAAQAPT/AAABAAIAAAARAPT/AAACAAIAAAAPAPX/AAABAAMAAAAQAPX/AAABAAMAAAAOAPX/AAAEAAYAAAARAPX/AAABAAMAAAAOAPb/AAAAAAIAAAAOAPf/AAABAAQAAAAOAPj/AAABAAUAAAAPAPb/AAABAAIAAAAPAPf/AAABAAMAAAAQAPb/AAABAAIAAAAQAPf/AAABAAMAAAARAPb/AAACAAMAAAARAPf/AAAGAAYAAAAOAP3/AAAAAAMAAAAPAPv/AAABAAIAAAAPAP3/AAAFAAIAAAAQAPv/AAABAAIAAAAQAP3/AAAFAAIAAAARAPv/AAAGAAIAAAARAP3/AAAGAAMAAAAOAP7/AAAEAAQAAAAOAP//AAAEAAUAAAAPAP7/AAAFAAMAAAAPAP//AAABAAIAAAAQAP7/AAAFAAMAAAAQAP//AAABAAIAAAARAP7/AAAGAAQAAAARAP//AAAGAAUAAAASAPb/AAADAAMAAAATAPb/AAADAAMAAAAUAPb/AAADAAMAAAASAPT/AAADAAIAAAATAPT/AAADAAIAAAAUAPT/AAADAAIAAAASAPX/AAABAAMAAAATAPX/AAABAAMAAAAUAPX/AAABAAMAAAAOAPz/AAAEAAYAAAAPAPz/AAABAAMAAAAQAPz/AAABAAMAAAARAPz/AAAGAAYAAAAOAAEAAAAAAAMAAAAOAAIAAAAAAAYAAAAOAAMAAAAAAAIAAAAOAAQAAAAEAAYAAAAOAAUAAAAAAAMAAAAOAAYAAAAAAAYAAAAOAAcAAAAAAAIAAAAOAAgAAAAEAAYAAAAOAAkAAAAAAAMAAAAOAAoAAAAAAAYAAAAOAAsAAAAAAAIAAAAOAAwAAAAEAAYAAAAPAAEAAAAFAAIAAAAPAAIAAAAFAAMAAAAPAAMAAAABAAIAAAAPAAQAAAABAAMAAAAPAAUAAAAFAAIAAAAPAAYAAAAFAAMAAAAPAAcAAAABAAIAAAAPAAgAAAABAAMAAAAPAAkAAAAFAAIAAAAPAAoAAAAFAAMAAAAPAAsAAAABAAIAAAAPAAwAAAABAAMAAAAQAAEAAAAFAAIAAAAQAAIAAAAFAAMAAAAQAAMAAAABAAIAAAAQAAQAAAABAAMAAAAQAAUAAAAFAAIAAAAQAAYAAAAFAAMAAAAQAAcAAAABAAIAAAAQAAgAAAABAAMAAAAQAAkAAAAFAAIAAAAQAAoAAAAFAAMAAAAQAAsAAAABAAIAAAAQAAwAAAABAAMAAAARAAEAAAAGAAMAAAARAAIAAAACAAYAAAARAAMAAAAGAAIAAAARAAQAAAAGAAYAAAARAAUAAAAGAAMAAAARAAYAAAACAAYAAAARAAcAAAAGAAIAAAARAAgAAAAGAAYAAAARAAkAAAAGAAMAAAARAAoAAAACAAYAAAARAAsAAAAGAAIAAAARAAwAAAAGAAYAAAAOAAAAAAAEAAYAAAARAAAAAAAGAAYAAAAPAAAAAAABAAMAAAAQAAAAAAABAAMAAAAPAPn/AAAFAAIAAAAPAPr/AAAFAAMAAAAQAPn/AAAFAAIAAAAQAPr/AAAFAAMAAAARAPn/AAAGAAMAAAARAPr/AAACAAYAAAAOAPr/AAAAAAYAAAAOAPv/AAAAAAIAAAAOAPn/AAAAAAUAAAAPAPj/AAABAAMAAAAQAPj/AAABAAMAAAARAPj/AAAGAAYAAAA=")
 tile_set = SubResource("TileSet_kt5em")
 
@@ -571,90 +573,54 @@ position = Vector2(6836, 1875)
 
 [node name="Chain" parent="." unique_id=1365755790 instance=ExtResource("16_aa2wk")]
 position = Vector2(2032, -234)
-chain_length = 12
+chain_length = 6
+lamp = true
 
 [node name="GeneratedLink_00" type="RigidBody2D" parent="Chain" unique_id=1538453813 instance=ExtResource("17_j8e8u")]
+z_index = 2
 collision_layer = 0
-collision_mask = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_01" type="RigidBody2D" parent="Chain" unique_id=665367780 instance=ExtResource("17_j8e8u")]
-z_index = -1
+[node name="GeneratedLink_01" type="RigidBody2D" parent="Chain" unique_id=196143500 instance=ExtResource("17_j8e8u")]
+z_index = 1
 position = Vector2(0, 4)
 collision_layer = 0
-collision_mask = 0
 script = ExtResource("18_p3qdc")
 starting_frame = 3
 
-[node name="GeneratedLink_02" type="RigidBody2D" parent="Chain" unique_id=547632027 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_02" type="RigidBody2D" parent="Chain" unique_id=84489311 instance=ExtResource("17_j8e8u")]
+z_index = 2
 position = Vector2(0, 8)
 collision_layer = 0
-collision_mask = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_03" type="RigidBody2D" parent="Chain" unique_id=717268957 instance=ExtResource("17_j8e8u")]
-z_index = -1
+[node name="GeneratedLink_03" type="RigidBody2D" parent="Chain" unique_id=1216148677 instance=ExtResource("17_j8e8u")]
+z_index = 1
 position = Vector2(0, 12)
 collision_layer = 0
-collision_mask = 0
 script = ExtResource("18_p3qdc")
 starting_frame = 3
 
-[node name="GeneratedLink_04" type="RigidBody2D" parent="Chain" unique_id=144715990 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_04" type="RigidBody2D" parent="Chain" unique_id=864471725 instance=ExtResource("17_j8e8u")]
+z_index = 2
 position = Vector2(0, 16)
 collision_layer = 0
-collision_mask = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_05" type="RigidBody2D" parent="Chain" unique_id=1387401685 instance=ExtResource("17_j8e8u")]
-z_index = -1
+[node name="GeneratedLink_05" type="RigidBody2D" parent="Chain" unique_id=1473526505 instance=ExtResource("17_j8e8u")]
+z_index = 1
 position = Vector2(0, 20)
 collision_layer = 0
-collision_mask = 0
+collision_mask = 65
 script = ExtResource("18_p3qdc")
 starting_frame = 3
 
-[node name="GeneratedLink_06" type="RigidBody2D" parent="Chain" unique_id=2066038335 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_06" type="RigidBody2D" parent="Chain" unique_id=1519158570 instance=ExtResource("19_xyhg5")]
 position = Vector2(0, 24)
 collision_layer = 0
-collision_mask = 0
-script = ExtResource("18_p3qdc")
-
-[node name="GeneratedLink_07" type="RigidBody2D" parent="Chain" unique_id=1400781729 instance=ExtResource("17_j8e8u")]
-z_index = -1
-position = Vector2(0, 28)
-collision_layer = 0
-collision_mask = 0
-script = ExtResource("18_p3qdc")
-starting_frame = 3
-
-[node name="GeneratedLink_08" type="RigidBody2D" parent="Chain" unique_id=431297343 instance=ExtResource("17_j8e8u")]
-position = Vector2(0, 32)
-collision_layer = 0
-collision_mask = 0
-script = ExtResource("18_p3qdc")
-
-[node name="GeneratedLink_09" type="RigidBody2D" parent="Chain" unique_id=1247760313 instance=ExtResource("17_j8e8u")]
-z_index = -1
-position = Vector2(0, 36)
-collision_layer = 0
-collision_mask = 0
-script = ExtResource("18_p3qdc")
-starting_frame = 3
-
-[node name="GeneratedLink_10" type="RigidBody2D" parent="Chain" unique_id=871617632 instance=ExtResource("17_j8e8u")]
-position = Vector2(0, 40)
-collision_layer = 0
-collision_mask = 0
-script = ExtResource("18_p3qdc")
-
-[node name="GeneratedLink_11" type="RigidBody2D" parent="Chain" unique_id=1130763695 instance=ExtResource("17_j8e8u")]
-z_index = -1
-position = Vector2(0, 44)
-collision_layer = 0
-collision_mask = 4
-script = ExtResource("18_p3qdc")
-starting_frame = 3
+collision_mask = 65
+mass = 8.0
+script = ExtResource("20_2jsyh")
 
 [connection signal="body_entered" from="FGTileMap/PlayerEnterChecker" to="." method="_on_player_enter_checker_body_entered"]
 [connection signal="body_exited" from="FGTileMap/PlayerEnterChecker" to="." method="_on_player_enter_checker_body_exited"]

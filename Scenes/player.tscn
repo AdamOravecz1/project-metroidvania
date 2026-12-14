@@ -631,7 +631,7 @@ animations = [{
 size = Vector2(32, 36)
 
 [node name="Player" unique_id=1422459062 groups=["Player"] instance=ExtResource("1_fkybt")]
-collision_layer = 4
+collision_layer = 68
 collision_mask = 3
 script = ExtResource("1_cvnsp")
 jump_velocity = 450.0

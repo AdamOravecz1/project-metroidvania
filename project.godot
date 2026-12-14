@@ -61,6 +61,7 @@ down={
 2d_physics/layer_4="Enemy"
 2d_physics/layer_5="Projectile"
 2d_physics/layer_6="Weapons"
+2d_physics/layer_7="InteractiveEnvironment"
 
 [physics]
 
