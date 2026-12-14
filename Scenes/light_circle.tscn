@@ -5,5 +5,6 @@
 
 [node name="LightCircle" type="PointLight2D" unique_id=1632138128]
 color = Color(1, 0.8258333, 0.45, 1)
+shadow_enabled = true
 texture = ExtResource("1_o4qwa")
 script = ExtResource("2_rafdy")
