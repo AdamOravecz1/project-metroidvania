@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://bqs4tau2piic8"]
+
+[ext_resource type="Texture2D" uid="uid://fdsf4c6tnqyv" path="res://Sprites/Chair.png" id="1_nsp1p"]
+[ext_resource type="Script" uid="uid://b0ymbobni0liq" path="res://Scripts/chair.gd" id="2_ughjk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ughjk"]
+atlas = ExtResource("1_nsp1p")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3y41w"]
+atlas = ExtResource("1_nsp1p")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d67ni"]
+atlas = ExtResource("1_nsp1p")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n40r7"]
+atlas = ExtResource("1_nsp1p")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxmx0"]
+atlas = ExtResource("1_nsp1p")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osv57"]
+atlas = ExtResource("1_nsp1p")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvuly"]
+atlas = ExtResource("1_nsp1p")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_on440"]
+atlas = ExtResource("1_nsp1p")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ft524"]
+atlas = ExtResource("1_nsp1p")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjwt5"]
+atlas = ExtResource("1_nsp1p")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iox7g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ughjk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3y41w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d67ni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n40r7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uxmx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_osv57")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvuly")
+}],
+"loop": false,
+"name": &"break",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_on440")
+}],
+"loop": false,
+"name": &"default",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ft524")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjwt5")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrjk5"]
+size = Vector2(16, 22)
+
+[node name="Chair" type="AnimatedSprite2D" unique_id=1520432837]
+sprite_frames = SubResource("SpriteFrames_iox7g")
+animation = &"hit"
+autoplay = "default"
+script = ExtResource("2_ughjk")
+
+[node name="HitChecker" type="Area2D" parent="." unique_id=1502112121]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitChecker" unique_id=121084758]
+position = Vector2(-1, 10)
+shape = SubResource("RectangleShape2D_rrjk5")
+
+[connection signal="area_entered" from="HitChecker" to="." method="_on_hit_checker_area_entered"]

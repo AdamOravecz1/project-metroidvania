@@ -20,6 +20,8 @@
 [ext_resource type="Script" uid="uid://c0avr2k1yfeet" path="res://Scripts/chain_link.gd" id="18_p3qdc"]
 [ext_resource type="PackedScene" uid="uid://dy2ay1m28vux0" path="res://Scenes/hanging_lamp.tscn" id="19_xyhg5"]
 [ext_resource type="Script" uid="uid://docxrritkresj" path="res://Scripts/hanging_lamp.gd" id="20_2jsyh"]
+[ext_resource type="PackedScene" uid="uid://dg0idm3mohqii" path="res://Scenes/table.tscn" id="21_2jsyh"]
+[ext_resource type="PackedScene" uid="uid://bqs4tau2piic8" path="res://Scenes/chair.tscn" id="22_sh25a"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8fgab"]
 shader = ExtResource("2_wsor3")
@@ -587,7 +589,7 @@ show_start = false
 show_end = false
 
 [node name="PlatformShelf18" parent="Platforms" unique_id=975374115 instance=ExtResource("6_048ht")]
-position = Vector2(1948, -312)
+position = Vector2(1927, -339)
 platform_length = 71
 
 [node name="PlatformShelf19" parent="Platforms" unique_id=1829482694 instance=ExtResource("6_048ht")]
@@ -702,7 +704,7 @@ platform_length = 100
 position = Vector2(487, -133)
 
 [node name="Player" parent="." unique_id=1422459062 instance=ExtResource("4_w6b2q")]
-position = Vector2(1935, -273)
+position = Vector2(1879, -393)
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=1776413635]
 
@@ -790,33 +792,33 @@ z_index = 2
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_01" type="RigidBody2D" parent="Chain" unique_id=431752243 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_01" type="RigidBody2D" parent="Chain" unique_id=1457048092 instance=ExtResource("17_j8e8u")]
 z_index = 1
 position = Vector2(0, 4)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 starting_frame = 3
 
-[node name="GeneratedLink_02" type="RigidBody2D" parent="Chain" unique_id=1745660678 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_02" type="RigidBody2D" parent="Chain" unique_id=873437304 instance=ExtResource("17_j8e8u")]
 z_index = 2
 position = Vector2(0, 8)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_03" type="RigidBody2D" parent="Chain" unique_id=1012057215 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_03" type="RigidBody2D" parent="Chain" unique_id=905107921 instance=ExtResource("17_j8e8u")]
 z_index = 1
 position = Vector2(0, 12)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 starting_frame = 3
 
-[node name="GeneratedLink_04" type="RigidBody2D" parent="Chain" unique_id=170259324 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_04" type="RigidBody2D" parent="Chain" unique_id=106299576 instance=ExtResource("17_j8e8u")]
 z_index = 2
 position = Vector2(0, 16)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_05" type="RigidBody2D" parent="Chain" unique_id=1687634896 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_05" type="RigidBody2D" parent="Chain" unique_id=2136964482 instance=ExtResource("17_j8e8u")]
 z_index = 1
 position = Vector2(0, 20)
 collision_layer = 0
@@ -826,10 +828,150 @@ starting_frame = 3
 
 [node name="GeneratedLink_06" type="RigidBody2D" parent="Chain" unique_id=1519158570 instance=ExtResource("19_xyhg5")]
 position = Vector2(0, 24)
-collision_layer = 64
+collision_layer = 0
 collision_mask = 65
 mass = 8.0
 script = ExtResource("20_2jsyh")
+
+[node name="Chain2" parent="." unique_id=1937260948 instance=ExtResource("16_aa2wk")]
+position = Vector2(2082, -362)
+chain_length = 6
+lamp = true
+
+[node name="GeneratedLink_00" type="RigidBody2D" parent="Chain2" unique_id=846031702 instance=ExtResource("17_j8e8u")]
+z_index = 2
+collision_layer = 0
+script = ExtResource("18_p3qdc")
+
+[node name="GeneratedLink_01" type="RigidBody2D" parent="Chain2" unique_id=1313708795 instance=ExtResource("17_j8e8u")]
+z_index = 1
+position = Vector2(0, 4)
+collision_layer = 0
+script = ExtResource("18_p3qdc")
+starting_frame = 3
+
+[node name="GeneratedLink_02" type="RigidBody2D" parent="Chain2" unique_id=1740216900 instance=ExtResource("17_j8e8u")]
+z_index = 2
+position = Vector2(0, 8)
+collision_layer = 0
+script = ExtResource("18_p3qdc")
+
+[node name="GeneratedLink_03" type="RigidBody2D" parent="Chain2" unique_id=413440241 instance=ExtResource("17_j8e8u")]
+z_index = 1
+position = Vector2(0, 12)
+collision_layer = 0
+script = ExtResource("18_p3qdc")
+starting_frame = 3
+
+[node name="GeneratedLink_04" type="RigidBody2D" parent="Chain2" unique_id=726780895 instance=ExtResource("17_j8e8u")]
+z_index = 2
+position = Vector2(0, 16)
+collision_layer = 0
+script = ExtResource("18_p3qdc")
+
+[node name="GeneratedLink_05" type="RigidBody2D" parent="Chain2" unique_id=666948021 instance=ExtResource("17_j8e8u")]
+z_index = 1
+position = Vector2(0, 20)
+collision_layer = 0
+collision_mask = 65
+script = ExtResource("18_p3qdc")
+starting_frame = 3
+
+[node name="GeneratedLink_06" type="RigidBody2D" parent="Chain2" unique_id=945815317 instance=ExtResource("19_xyhg5")]
+position = Vector2(0, 24)
+collision_layer = 0
+collision_mask = 65
+mass = 8.0
+script = ExtResource("20_2jsyh")
+
+[node name="Chain3" parent="." unique_id=1633294175 instance=ExtResource("16_aa2wk")]
+position = Vector2(2179, -234)
+chain_length = 12
+
+[node name="GeneratedLink_00" type="RigidBody2D" parent="Chain3" unique_id=41002060 instance=ExtResource("17_j8e8u")]
+z_index = 2
+collision_layer = 0
+script = ExtResource("18_p3qdc")
+
+[node name="GeneratedLink_01" type="RigidBody2D" parent="Chain3" unique_id=1512111613 instance=ExtResource("17_j8e8u")]
+z_index = 1
+position = Vector2(0, 4)
+collision_layer = 0
+script = ExtResource("18_p3qdc")
+starting_frame = 3
+
+[node name="GeneratedLink_02" type="RigidBody2D" parent="Chain3" unique_id=890270090 instance=ExtResource("17_j8e8u")]
+z_index = 2
+position = Vector2(0, 8)
+collision_layer = 0
+script = ExtResource("18_p3qdc")
+
+[node name="GeneratedLink_03" type="RigidBody2D" parent="Chain3" unique_id=1107894041 instance=ExtResource("17_j8e8u")]
+z_index = 1
+position = Vector2(0, 12)
+collision_layer = 0
+script = ExtResource("18_p3qdc")
+starting_frame = 3
+
+[node name="GeneratedLink_04" type="RigidBody2D" parent="Chain3" unique_id=1381274374 instance=ExtResource("17_j8e8u")]
+z_index = 2
+position = Vector2(0, 16)
+collision_layer = 0
+script = ExtResource("18_p3qdc")
+
+[node name="GeneratedLink_05" type="RigidBody2D" parent="Chain3" unique_id=319979122 instance=ExtResource("17_j8e8u")]
+z_index = 1
+position = Vector2(0, 20)
+collision_layer = 0
+script = ExtResource("18_p3qdc")
+starting_frame = 3
+
+[node name="GeneratedLink_06" type="RigidBody2D" parent="Chain3" unique_id=11936308 instance=ExtResource("17_j8e8u")]
+z_index = 2
+position = Vector2(0, 24)
+collision_layer = 0
+script = ExtResource("18_p3qdc")
+
+[node name="GeneratedLink_07" type="RigidBody2D" parent="Chain3" unique_id=419029599 instance=ExtResource("17_j8e8u")]
+z_index = 1
+position = Vector2(0, 28)
+collision_layer = 0
+script = ExtResource("18_p3qdc")
+starting_frame = 3
+
+[node name="GeneratedLink_08" type="RigidBody2D" parent="Chain3" unique_id=211584551 instance=ExtResource("17_j8e8u")]
+z_index = 2
+position = Vector2(0, 32)
+collision_layer = 0
+script = ExtResource("18_p3qdc")
+
+[node name="GeneratedLink_09" type="RigidBody2D" parent="Chain3" unique_id=1410774056 instance=ExtResource("17_j8e8u")]
+z_index = 1
+position = Vector2(0, 36)
+collision_layer = 0
+script = ExtResource("18_p3qdc")
+starting_frame = 3
+
+[node name="GeneratedLink_10" type="RigidBody2D" parent="Chain3" unique_id=94517852 instance=ExtResource("17_j8e8u")]
+z_index = 2
+position = Vector2(0, 40)
+collision_layer = 0
+script = ExtResource("18_p3qdc")
+
+[node name="GeneratedLink_11" type="RigidBody2D" parent="Chain3" unique_id=220156679 instance=ExtResource("17_j8e8u")]
+z_index = 1
+position = Vector2(0, 44)
+collision_layer = 0
+collision_mask = 65
+mass = 8.0
+script = ExtResource("18_p3qdc")
+starting_frame = 3
+
+[node name="Table" parent="." unique_id=1539308776 instance=ExtResource("21_2jsyh")]
+position = Vector2(2011, -283)
+
+[node name="Chair" parent="." unique_id=1520432837 instance=ExtResource("22_sh25a")]
+position = Vector2(1974, -282)
 
 [connection signal="body_entered" from="FGTileMap/PlayerEnterChecker" to="." method="_on_player_enter_checker_body_entered"]
 [connection signal="body_exited" from="FGTileMap/PlayerEnterChecker" to="." method="_on_player_enter_checker_body_exited"]

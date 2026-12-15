@@ -30,7 +30,7 @@ func _process(_delta):
 	var expected_distance = chain_index * 4
 	var distance = position.length()
 
-	if distance > expected_distance + .1:
+	if distance > expected_distance + .1 or distance < expected_distance - .5:
 		collision_mask = 1
 	else:
 		collision_mask = 65
