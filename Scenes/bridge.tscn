@@ -21,7 +21,9 @@
 [ext_resource type="PackedScene" uid="uid://dy2ay1m28vux0" path="res://Scenes/hanging_lamp.tscn" id="19_xyhg5"]
 [ext_resource type="Script" uid="uid://docxrritkresj" path="res://Scripts/hanging_lamp.gd" id="20_2jsyh"]
 [ext_resource type="PackedScene" uid="uid://dg0idm3mohqii" path="res://Scenes/table.tscn" id="21_2jsyh"]
+[ext_resource type="Texture2D" uid="uid://bkrwt4gwkffpx" path="res://Sprites/TableWithCloth.png" id="22_mt65v"]
 [ext_resource type="PackedScene" uid="uid://bqs4tau2piic8" path="res://Scenes/chair.tscn" id="22_sh25a"]
+[ext_resource type="PackedScene" uid="uid://c7xie2rw41bvp" path="res://Scenes/candle.tscn" id="23_th7ft"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8fgab"]
 shader = ExtResource("2_wsor3")
@@ -492,6 +494,106 @@ texture_region_size = Vector2i(128, 128)
 tile_size = Vector2i(128, 128)
 sources/0 = SubResource("TileSetAtlasSource_dgpy2")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_th7ft"]
+atlas = ExtResource("22_mt65v")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4uto"]
+atlas = ExtResource("22_mt65v")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eykw1"]
+atlas = ExtResource("22_mt65v")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pnoga"]
+atlas = ExtResource("22_mt65v")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wy5pw"]
+atlas = ExtResource("22_mt65v")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_snvqx"]
+atlas = ExtResource("22_mt65v")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxphm"]
+atlas = ExtResource("22_mt65v")
+region = Rect2(256, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cu35p"]
+atlas = ExtResource("22_mt65v")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_niboa"]
+atlas = ExtResource("22_mt65v")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8adw"]
+atlas = ExtResource("22_mt65v")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_awo71"]
+atlas = ExtResource("22_mt65v")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nf6l2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_th7ft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b4uto")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eykw1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pnoga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wy5pw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snvqx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxphm")
+}],
+"loop": false,
+"name": &"break",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cu35p")
+}],
+"loop": false,
+"name": &"crack",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_niboa")
+}],
+"loop": false,
+"name": &"default",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s8adw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_awo71")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 5.0
+}]
+
 [node name="Bridge" type="Node2D" unique_id=1530546142]
 script = ExtResource("1_wsor3")
 light_scene = ExtResource("2_kt5em")
@@ -792,33 +894,33 @@ z_index = 2
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_01" type="RigidBody2D" parent="Chain" unique_id=1457048092 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_01" type="RigidBody2D" parent="Chain" unique_id=370959637 instance=ExtResource("17_j8e8u")]
 z_index = 1
 position = Vector2(0, 4)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 starting_frame = 3
 
-[node name="GeneratedLink_02" type="RigidBody2D" parent="Chain" unique_id=873437304 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_02" type="RigidBody2D" parent="Chain" unique_id=1052131721 instance=ExtResource("17_j8e8u")]
 z_index = 2
 position = Vector2(0, 8)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_03" type="RigidBody2D" parent="Chain" unique_id=905107921 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_03" type="RigidBody2D" parent="Chain" unique_id=1785640570 instance=ExtResource("17_j8e8u")]
 z_index = 1
 position = Vector2(0, 12)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 starting_frame = 3
 
-[node name="GeneratedLink_04" type="RigidBody2D" parent="Chain" unique_id=106299576 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_04" type="RigidBody2D" parent="Chain" unique_id=1915313170 instance=ExtResource("17_j8e8u")]
 z_index = 2
 position = Vector2(0, 16)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_05" type="RigidBody2D" parent="Chain" unique_id=2136964482 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_05" type="RigidBody2D" parent="Chain" unique_id=608551576 instance=ExtResource("17_j8e8u")]
 z_index = 1
 position = Vector2(0, 20)
 collision_layer = 0
@@ -838,38 +940,38 @@ position = Vector2(2082, -362)
 chain_length = 6
 lamp = true
 
-[node name="GeneratedLink_00" type="RigidBody2D" parent="Chain2" unique_id=846031702 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_00" type="RigidBody2D" parent="Chain2" unique_id=2120851778 instance=ExtResource("17_j8e8u")]
 z_index = 2
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_01" type="RigidBody2D" parent="Chain2" unique_id=1313708795 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_01" type="RigidBody2D" parent="Chain2" unique_id=1331123839 instance=ExtResource("17_j8e8u")]
 z_index = 1
 position = Vector2(0, 4)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 starting_frame = 3
 
-[node name="GeneratedLink_02" type="RigidBody2D" parent="Chain2" unique_id=1740216900 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_02" type="RigidBody2D" parent="Chain2" unique_id=1397935606 instance=ExtResource("17_j8e8u")]
 z_index = 2
 position = Vector2(0, 8)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_03" type="RigidBody2D" parent="Chain2" unique_id=413440241 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_03" type="RigidBody2D" parent="Chain2" unique_id=1978638393 instance=ExtResource("17_j8e8u")]
 z_index = 1
 position = Vector2(0, 12)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 starting_frame = 3
 
-[node name="GeneratedLink_04" type="RigidBody2D" parent="Chain2" unique_id=726780895 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_04" type="RigidBody2D" parent="Chain2" unique_id=1086179803 instance=ExtResource("17_j8e8u")]
 z_index = 2
 position = Vector2(0, 16)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_05" type="RigidBody2D" parent="Chain2" unique_id=666948021 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_05" type="RigidBody2D" parent="Chain2" unique_id=1476714809 instance=ExtResource("17_j8e8u")]
 z_index = 1
 position = Vector2(0, 20)
 collision_layer = 0
@@ -877,7 +979,7 @@ collision_mask = 65
 script = ExtResource("18_p3qdc")
 starting_frame = 3
 
-[node name="GeneratedLink_06" type="RigidBody2D" parent="Chain2" unique_id=945815317 instance=ExtResource("19_xyhg5")]
+[node name="GeneratedLink_06" type="RigidBody2D" parent="Chain2" unique_id=1304803904 instance=ExtResource("19_xyhg5")]
 position = Vector2(0, 24)
 collision_layer = 0
 collision_mask = 65
@@ -888,77 +990,77 @@ script = ExtResource("20_2jsyh")
 position = Vector2(2179, -234)
 chain_length = 12
 
-[node name="GeneratedLink_00" type="RigidBody2D" parent="Chain3" unique_id=41002060 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_00" type="RigidBody2D" parent="Chain3" unique_id=1643971195 instance=ExtResource("17_j8e8u")]
 z_index = 2
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_01" type="RigidBody2D" parent="Chain3" unique_id=1512111613 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_01" type="RigidBody2D" parent="Chain3" unique_id=1359926870 instance=ExtResource("17_j8e8u")]
 z_index = 1
 position = Vector2(0, 4)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 starting_frame = 3
 
-[node name="GeneratedLink_02" type="RigidBody2D" parent="Chain3" unique_id=890270090 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_02" type="RigidBody2D" parent="Chain3" unique_id=2010523339 instance=ExtResource("17_j8e8u")]
 z_index = 2
 position = Vector2(0, 8)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_03" type="RigidBody2D" parent="Chain3" unique_id=1107894041 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_03" type="RigidBody2D" parent="Chain3" unique_id=2116815093 instance=ExtResource("17_j8e8u")]
 z_index = 1
 position = Vector2(0, 12)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 starting_frame = 3
 
-[node name="GeneratedLink_04" type="RigidBody2D" parent="Chain3" unique_id=1381274374 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_04" type="RigidBody2D" parent="Chain3" unique_id=198677718 instance=ExtResource("17_j8e8u")]
 z_index = 2
 position = Vector2(0, 16)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_05" type="RigidBody2D" parent="Chain3" unique_id=319979122 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_05" type="RigidBody2D" parent="Chain3" unique_id=1342221344 instance=ExtResource("17_j8e8u")]
 z_index = 1
 position = Vector2(0, 20)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 starting_frame = 3
 
-[node name="GeneratedLink_06" type="RigidBody2D" parent="Chain3" unique_id=11936308 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_06" type="RigidBody2D" parent="Chain3" unique_id=882979935 instance=ExtResource("17_j8e8u")]
 z_index = 2
 position = Vector2(0, 24)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_07" type="RigidBody2D" parent="Chain3" unique_id=419029599 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_07" type="RigidBody2D" parent="Chain3" unique_id=1186803803 instance=ExtResource("17_j8e8u")]
 z_index = 1
 position = Vector2(0, 28)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 starting_frame = 3
 
-[node name="GeneratedLink_08" type="RigidBody2D" parent="Chain3" unique_id=211584551 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_08" type="RigidBody2D" parent="Chain3" unique_id=1809265649 instance=ExtResource("17_j8e8u")]
 z_index = 2
 position = Vector2(0, 32)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_09" type="RigidBody2D" parent="Chain3" unique_id=1410774056 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_09" type="RigidBody2D" parent="Chain3" unique_id=885517578 instance=ExtResource("17_j8e8u")]
 z_index = 1
 position = Vector2(0, 36)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 starting_frame = 3
 
-[node name="GeneratedLink_10" type="RigidBody2D" parent="Chain3" unique_id=94517852 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_10" type="RigidBody2D" parent="Chain3" unique_id=1933851332 instance=ExtResource("17_j8e8u")]
 z_index = 2
 position = Vector2(0, 40)
 collision_layer = 0
 script = ExtResource("18_p3qdc")
 
-[node name="GeneratedLink_11" type="RigidBody2D" parent="Chain3" unique_id=220156679 instance=ExtResource("17_j8e8u")]
+[node name="GeneratedLink_11" type="RigidBody2D" parent="Chain3" unique_id=949207596 instance=ExtResource("17_j8e8u")]
 z_index = 1
 position = Vector2(0, 44)
 collision_layer = 0
@@ -968,10 +1070,17 @@ script = ExtResource("18_p3qdc")
 starting_frame = 3
 
 [node name="Table" parent="." unique_id=1539308776 instance=ExtResource("21_2jsyh")]
-position = Vector2(2011, -283)
+position = Vector2(2011, -315)
+sprite_frames = SubResource("SpriteFrames_nf6l2")
+animation = &"default"
+skin = 1
+
+[node name="Candle" parent="Table" unique_id=727220530 instance=ExtResource("23_th7ft")]
+position = Vector2(16, -48)
 
 [node name="Chair" parent="." unique_id=1520432837 instance=ExtResource("22_sh25a")]
-position = Vector2(1974, -282)
+position = Vector2(1975, -315)
+animation = &"default"
 
 [connection signal="body_entered" from="FGTileMap/PlayerEnterChecker" to="." method="_on_player_enter_checker_body_entered"]
 [connection signal="body_exited" from="FGTileMap/PlayerEnterChecker" to="." method="_on_player_enter_checker_body_exited"]

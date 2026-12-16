@@ -113,6 +113,7 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 				_resume_marching()
 		"death":
 			set_collision_mask_value(2, false)
+			main.add_blood_hit(global_position + Vector2(direction*20, 0))
 
 
 func _on_shoot_range_body_entered(body: Node2D) -> void:

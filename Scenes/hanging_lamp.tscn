@@ -136,7 +136,7 @@ shape = SubResource("CircleShape2D_vwilv")
 z_index = 2
 sprite_frames = SubResource("SpriteFrames_73tbu")
 autoplay = "default"
-frame_progress = 0.5901465
+frame_progress = 0.32944277
 
 [node name="LightCircle" parent="." unique_id=1632138128 instance=ExtResource("3_pe3pi")]
 position = Vector2(0, 11)

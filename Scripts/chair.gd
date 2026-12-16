@@ -1,6 +1,6 @@
 extends AnimatedSprite2D
 
-@export var health := 5
+@export var health := 4
 
 func _on_hit_checker_area_entered(area: Area2D) -> void:
 	if health > 0:

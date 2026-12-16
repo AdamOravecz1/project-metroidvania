@@ -5,51 +5,47 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ppvu"]
 atlas = ExtResource("1_ix8et")
-region = Rect2(128, 0, 64, 64)
+region = Rect2(256, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r4jc3"]
 atlas = ExtResource("1_ix8et")
-region = Rect2(0, 64, 64, 64)
+region = Rect2(0, 128, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0xndo"]
 atlas = ExtResource("1_ix8et")
-region = Rect2(64, 64, 64, 64)
+region = Rect2(128, 128, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xqsq7"]
 atlas = ExtResource("1_ix8et")
-region = Rect2(128, 64, 64, 64)
+region = Rect2(256, 128, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5cpa6"]
 atlas = ExtResource("1_ix8et")
-region = Rect2(0, 128, 64, 64)
+region = Rect2(0, 256, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_usajj"]
 atlas = ExtResource("1_ix8et")
-region = Rect2(64, 128, 64, 64)
+region = Rect2(128, 256, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o4lkm"]
 atlas = ExtResource("1_ix8et")
-region = Rect2(128, 128, 64, 64)
+region = Rect2(256, 256, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xexre"]
 atlas = ExtResource("1_ix8et")
-region = Rect2(64, 0, 64, 64)
+region = Rect2(128, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ntqo"]
 atlas = ExtResource("1_ix8et")
-region = Rect2(0, 0, 64, 64)
+region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x0duj"]
 atlas = ExtResource("1_ix8et")
-region = Rect2(0, 192, 64, 64)
+region = Rect2(0, 384, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_filji"]
 atlas = ExtResource("1_ix8et")
-region = Rect2(64, 192, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_llvxf"]
-atlas = ExtResource("1_ix8et")
-region = Rect2(0, 0, 64, 64)
+region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_x0duj"]
 animations = [{
@@ -101,9 +97,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_filji")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_llvxf")
 }],
 "loop": false,
 "name": &"hit",
@@ -123,11 +116,10 @@ size = Vector2(64, 4)
 sprite_frames = SubResource("SpriteFrames_x0duj")
 animation = &"hit"
 autoplay = "default"
-frame = 2
-frame_progress = 1.0
 script = ExtResource("2_4ppvu")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=724309405]
+position = Vector2(0, 32)
 collision_layer = 2
 collision_mask = 0
 
@@ -137,6 +129,7 @@ shape = SubResource("RectangleShape2D_filji")
 one_way_collision = true
 
 [node name="FallChecker" type="Area2D" parent="." unique_id=1282150155]
+position = Vector2(0, 32)
 collision_layer = 0
 collision_mask = 12
 
@@ -145,6 +138,7 @@ position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_r4jc3")
 
 [node name="HitChecker" type="Area2D" parent="." unique_id=281857785]
+position = Vector2(0, 32)
 collision_layer = 0
 collision_mask = 32
 
