@@ -7,10 +7,10 @@ var bullet_scene = preload("res://Scenes/bullet.tscn")
 @export var target_source_id: int = 0
 @export var target_atlas_coords: Vector2i = Vector2i(0, 0)
 
-@onready var projectiles: Node2D = $Projectiles
+@onready var projectiles: Node2D = $Main/Projectiles
 
-@onready var bg_tile_map: TileMapLayer = $BGTileMap
-@onready var tile_map: TileMapLayer = $TileMapLayer
+@onready var bg_tile_map: TileMapLayer = $BG/BGTileMap
+@onready var tile_map: TileMapLayer = $Main/TileMapLayer
 
 @onready var blood_viewport: SubViewport = $BloodMaskViewport
 @onready var blood_painter: Node2D = $BloodMaskViewport/BloodMaskPainter

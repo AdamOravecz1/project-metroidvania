@@ -156,7 +156,6 @@ func animate(animation: String) -> void:
 
 
 func _on_sabre_hit_box_body_entered(body: Node2D) -> void:
-	
 	if body.has_method("hit"):
 		var dir = 1 if body.global_position > global_position else -1
 		body.hit(1, Vector2(dir*sabre_knockback, -1*sabre_knockback), sabre_area.global_position)

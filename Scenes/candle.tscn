@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhu2hdwlfnl68" path="res://Scripts/candle.gd" id="1_45ia7"]
 [ext_resource type="Texture2D" uid="uid://bvbfus0q7h4ne" path="res://Sprites/Candle.png" id="1_xsvjb"]
+[ext_resource type="PackedScene" uid="uid://bxvxa2tvufyjc" path="res://Scenes/light_circle.tscn" id="2_45ia7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oi8ik"]
 size = Vector2(4, 4)
@@ -17,6 +18,18 @@ region = Rect2(16, 0, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ru85u"]
 atlas = ExtResource("1_xsvjb")
 region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45ia7"]
+atlas = ExtResource("1_xsvjb")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oi8ik"]
+atlas = ExtResource("1_xsvjb")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m17v5"]
+atlas = ExtResource("1_xsvjb")
+region = Rect2(32, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xsvjb"]
 atlas = ExtResource("1_xsvjb")
@@ -40,6 +53,20 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_45ia7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oi8ik")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m17v5")
+}],
+"loop": false,
+"name": &"destroy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_xsvjb")
 }],
 "loop": false,
@@ -53,12 +80,22 @@ collision_mask = 3
 script = ExtResource("1_45ia7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=610649343]
-position = Vector2(1, 6)
+position = Vector2(0, -1.6000004)
 shape = SubResource("RectangleShape2D_oi8ik")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=481306093]
+position = Vector2(0, -7.6000004)
 sprite_frames = SubResource("SpriteFrames_m17v5")
-animation = &"hit"
 autoplay = "default"
+
+[node name="LightCircle" parent="." unique_id=1632138128 instance=ExtResource("2_45ia7")]
+position = Vector2(0, -11.6)
+texture_scale = 0.1
+min_energy = 0.2
+max_energy = 0.5
+
+[node name="FloorChecker" type="RayCast2D" parent="." unique_id=1181313367]
+position = Vector2(0, -3)
+target_position = Vector2(0, 4)
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

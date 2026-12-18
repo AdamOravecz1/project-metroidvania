@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://bwcwjhuvbr654"]
+
+[ext_resource type="Texture2D" uid="uid://cgnh1yv6d3fep" path="res://Sprites/Armor.png" id="1_exfcb"]
+[ext_resource type="PackedScene" uid="uid://fk2cicvdugau" path="res://Scenes/static_decor.tscn" id="1_vnrh7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jeppk"]
+size = Vector2(32, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kuqeq"]
+atlas = ExtResource("1_exfcb")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnrh7"]
+atlas = ExtResource("1_exfcb")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jeppk"]
+atlas = ExtResource("1_exfcb")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tstes"]
+atlas = ExtResource("1_exfcb")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3lqn6"]
+atlas = ExtResource("1_exfcb")
+region = Rect2(256, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5ni6"]
+atlas = ExtResource("1_exfcb")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikdeq"]
+atlas = ExtResource("1_exfcb")
+region = Rect2(128, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_36i3e"]
+atlas = ExtResource("1_exfcb")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_om6uv"]
+atlas = ExtResource("1_exfcb")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dhic"]
+atlas = ExtResource("1_exfcb")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4aco"]
+atlas = ExtResource("1_exfcb")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_savhd"]
+atlas = ExtResource("1_exfcb")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fj1r0"]
+atlas = ExtResource("1_exfcb")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3dhic"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kuqeq")
+}],
+"loop": false,
+"name": &"default",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnrh7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jeppk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tstes")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3lqn6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x5ni6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikdeq")
+}],
+"loop": false,
+"name": &"destroy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_36i3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_om6uv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dhic")
+}],
+"loop": false,
+"name": &"hit_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4aco")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_savhd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fj1r0")
+}],
+"loop": false,
+"name": &"hit_right",
+"speed": 5.0
+}]
+
+[node name="Armor" unique_id=1696452392 instance=ExtResource("1_vnrh7")]
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=451771166]
+position = Vector2(0, -38)
+shape = SubResource("RectangleShape2D_jeppk")
+
+[node name="AnimatedSprite2D" parent="." index="1" unique_id=1346046472]
+position = Vector2(0, -64)
+sprite_frames = SubResource("SpriteFrames_3dhic")
+animation = &"hit_left"
